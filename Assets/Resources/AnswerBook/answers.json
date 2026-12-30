@@ -1,0 +1,713 @@
+[
+  {
+    "id": 0,
+    "text": "答案就在你心里，只是你还没肯听。",
+    "sub": "静下来，第一直觉就是方向",
+    "category": "内心",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 4
+  },
+  {
+    "id": 1,
+    "text": "去成为那个你想遇见的人。",
+    "sub": "今天适合把期待放回自己身上",
+    "category": "成长",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 2
+  },
+  {
+    "id": 2,
+    "text": "别再等了，风已经吹向你了。",
+    "sub": "主动一步，会有意想不到的回响",
+    "category": "勇气",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 9
+  },
+  {
+    "id": 3,
+    "text": "你担心的那件事，大概率不会发生。",
+    "sub": "把注意力放回当下",
+    "category": "内心",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 7
+  },
+  {
+    "id": 4,
+    "text": "慢一点，你并没有落后。",
+    "sub": "按自己的节奏走，也算前进",
+    "category": "成长",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 5
+  },
+  {
+    "id": 5,
+    "text": "会有一个好消息，在你快放弃的时候到来。",
+    "sub": "再坚持一下",
+    "category": "希望",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 3
+  },
+  {
+    "id": 6,
+    "text": "你一直回避的那个问题，其实已经有了答案。",
+    "sub": "承认它，比解决它更需要勇气",
+    "category": "内心",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 1
+  },
+  {
+    "id": 7,
+    "text": "把门打开，光会自己进来。",
+    "sub": "别把自己关在旧故事里",
+    "category": "释放",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 8
+  },
+  {
+    "id": 8,
+    "text": "这次，选让你眼睛发亮的那一个。",
+    "sub": "热爱比正确更重要",
+    "category": "选择",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 6
+  },
+  {
+    "id": 9,
+    "text": "答案是肯定的，只是需要你亲手去确认。",
+    "sub": "别只停在想象里",
+    "category": "行动",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 4
+  },
+  {
+    "id": 10,
+    "text": "放下吧，你握得太紧的东西早就不属于你了。",
+    "sub": "松手之后才有新的位置",
+    "category": "释放",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 2
+  },
+  {
+    "id": 11,
+    "text": "允许自己重新开始，任何一天都不算晚。",
+    "sub": "此刻就是最好的起点",
+    "category": "勇气",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 9
+  },
+  {
+    "id": 12,
+    "text": "别用别人的尺子量自己。",
+    "sub": "你走的是一条只属于你的路",
+    "category": "成长",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 7
+  },
+  {
+    "id": 13,
+    "text": "那个你以为过不去的坎，回头看只是个小台阶。",
+    "sub": "先迈过去，再回头看",
+    "category": "勇气",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 5
+  },
+  {
+    "id": 14,
+    "text": "你需要的不是更多时间，而是一个决定。",
+    "sub": "今天就定下来吧",
+    "category": "行动",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 3
+  },
+  {
+    "id": 15,
+    "text": "缘分正在路上，它比你想象的更准时。",
+    "sub": "保持你本来的样子",
+    "category": "缘分",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 1
+  },
+  {
+    "id": 16,
+    "text": "不必让所有人都理解你。",
+    "sub": "懂你的人会自己靠近",
+    "category": "内心",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 8
+  },
+  {
+    "id": 17,
+    "text": "把喜欢的事做久一点，时间会给你答案。",
+    "sub": "继续做，别急着证明",
+    "category": "事业",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 6
+  },
+  {
+    "id": 18,
+    "text": "先照顾好自己，再去照顾世界。",
+    "sub": "你也很重要",
+    "category": "疗愈",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 4
+  },
+  {
+    "id": 19,
+    "text": "你比自己以为的更有力量。",
+    "sub": "试着把腰挺直一点",
+    "category": "勇气",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 2
+  },
+  {
+    "id": 20,
+    "text": "那个迟迟没有回复的消息，其实已经是回复。",
+    "sub": "别再反复刷新了",
+    "category": "感情",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 9
+  },
+  {
+    "id": 21,
+    "text": "答案不在远方，在你今天做的那件小事里。",
+    "sub": "把眼前的事做好",
+    "category": "行动",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 7
+  },
+  {
+    "id": 22,
+    "text": "别害怕失去，真正属于你的不会走散。",
+    "sub": "能走散的，本来就不够坚定",
+    "category": "缘分",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 5
+  },
+  {
+    "id": 23,
+    "text": "去睡一觉，明天再想。",
+    "sub": "有些答案，需要一颗清醒的脑袋",
+    "category": "疗愈",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 3
+  },
+  {
+    "id": 24,
+    "text": "你值得被坚定地选择。",
+    "sub": "别退而求其次",
+    "category": "感情",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 1
+  },
+  {
+    "id": 25,
+    "text": "把“如果当初”换成“接下来”。",
+    "sub": "过去已经替你交了学费",
+    "category": "释放",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 8
+  },
+  {
+    "id": 26,
+    "text": "你正在走的这条路，会有花开。",
+    "sub": "耐心一点",
+    "category": "希望",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 6
+  },
+  {
+    "id": 27,
+    "text": "勇敢一点，被拒绝也没什么大不了。",
+    "sub": "至少你不必再猜了",
+    "category": "勇气",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 4
+  },
+  {
+    "id": 28,
+    "text": "真正适合你的，不会让你一直小心翼翼。",
+    "sub": "安心才是对的信号",
+    "category": "感情",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 2
+  },
+  {
+    "id": 29,
+    "text": "有些告别，是为了给更好的重逢腾位置。",
+    "sub": "别怕空出来的地方",
+    "category": "缘分",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 9
+  },
+  {
+    "id": 30,
+    "text": "今天适合走出去，见见风，也见见人。",
+    "sub": "门外的世界正在等你",
+    "category": "行动",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 7
+  },
+  {
+    "id": 31,
+    "text": "别急着给这件事下结论。",
+    "sub": "再看一看，还有转机",
+    "category": "希望",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 5
+  },
+  {
+    "id": 32,
+    "text": "你已经做得很好了，不用每一步都完美。",
+    "sub": "完成比完美更重要",
+    "category": "疗愈",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 3
+  },
+  {
+    "id": 33,
+    "text": "答案藏在你反复想起的那句话里。",
+    "sub": "认真对待你的直觉",
+    "category": "内心",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 1
+  },
+  {
+    "id": 34,
+    "text": "你越是真诚，越会遇到同频的人。",
+    "sub": "坦率一点",
+    "category": "感情",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 8
+  },
+  {
+    "id": 35,
+    "text": "把今天过好，明天自然会来。",
+    "sub": "未来是由此刻堆起来的",
+    "category": "行动",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 6
+  },
+  {
+    "id": 36,
+    "text": "那个机会还在等你，只是要你先举手。",
+    "sub": "别怕自己是第一个",
+    "category": "事业",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 4
+  },
+  {
+    "id": 37,
+    "text": "你不需要向任何人证明你的价值。",
+    "sub": "你本来就值得",
+    "category": "成长",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 2
+  },
+  {
+    "id": 38,
+    "text": "别把温柔都给了别人。",
+    "sub": "留一点给自己",
+    "category": "疗愈",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 9
+  },
+  {
+    "id": 39,
+    "text": "一段关系让你反复内耗，就是答案。",
+    "sub": "靠近让你舒展的人",
+    "category": "感情",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 7
+  },
+  {
+    "id": 40,
+    "text": "你可以慢慢长大，也可以偶尔退回小孩。",
+    "sub": "不必时刻坚强",
+    "category": "疗愈",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 5
+  },
+  {
+    "id": 41,
+    "text": "别怕走得慢，就怕停在原地。",
+    "sub": "动起来，一切都会松动",
+    "category": "行动",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 3
+  },
+  {
+    "id": 42,
+    "text": "他要是在意你，就不会让你猜。",
+    "sub": "别替不在乎找借口",
+    "category": "感情",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 1
+  },
+  {
+    "id": 43,
+    "text": "相信自己一次，就这一次。",
+    "sub": "你会比想象中做得更好",
+    "category": "勇气",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 8
+  },
+  {
+    "id": 44,
+    "text": "你的努力没有白费，只是还没到开花的时候。",
+    "sub": "再浇一点水",
+    "category": "事业",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 6
+  },
+  {
+    "id": 45,
+    "text": "不要因为害怕失去，就连拥有的机会也放弃。",
+    "sub": "先试着接住",
+    "category": "勇气",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 4
+  },
+  {
+    "id": 46,
+    "text": "答案其实很简单：做那个让你睡得着觉的选择。",
+    "sub": "安心最重要",
+    "category": "选择",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 2
+  },
+  {
+    "id": 47,
+    "text": "有些人只是路过，不必请进房间。",
+    "sub": "把门留给值得的人",
+    "category": "缘分",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 9
+  },
+  {
+    "id": 48,
+    "text": "你今天嘴边挂着的那句“算了”，也许该改成“试试”。",
+    "sub": "再试一次",
+    "category": "行动",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 7
+  },
+  {
+    "id": 49,
+    "text": "雨会停，路会干，你会走过去。",
+    "sub": "只是时间问题",
+    "category": "希望",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 5
+  },
+  {
+    "id": 50,
+    "text": "别急着变好，先试着诚实。",
+    "sub": "对自己诚实，就是改变的开始",
+    "category": "成长",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 3
+  },
+  {
+    "id": 51,
+    "text": "你的善良要带一点锋芒。",
+    "sub": "温柔，但要有边界",
+    "category": "成长",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 1
+  },
+  {
+    "id": 52,
+    "text": "那份迟到的回应，会告诉你等待是值得的。",
+    "sub": "别否定你曾经的认真",
+    "category": "希望",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 8
+  },
+  {
+    "id": 53,
+    "text": "放下比较，你会轻松很多。",
+    "sub": "别人的进度与你无关",
+    "category": "内心",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 6
+  },
+  {
+    "id": 54,
+    "text": "你真正需要的，不是更多选择，而是更少犹豫。",
+    "sub": "选定了就别回头",
+    "category": "选择",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 4
+  },
+  {
+    "id": 55,
+    "text": "这一次，先听自己的。",
+    "sub": "别人的建议只是参考",
+    "category": "内心",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 2
+  },
+  {
+    "id": 56,
+    "text": "会有人在你不经意的时候，为你撑一把伞。",
+    "sub": "别对世界失去期待",
+    "category": "感情",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 9
+  },
+  {
+    "id": 57,
+    "text": "别把所有事情都扛在自己肩上。",
+    "sub": "说出来，会有人接住你",
+    "category": "疗愈",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 7
+  },
+  {
+    "id": 58,
+    "text": "你害怕的那条路，其实走过的人都庆幸自己走了。",
+    "sub": "恐惧往往只是纸老虎",
+    "category": "勇气",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 5
+  },
+  {
+    "id": 59,
+    "text": "别在深夜做决定，也别在委屈时否定自己。",
+    "sub": "天亮之后会不一样",
+    "category": "疗愈",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 3
+  },
+  {
+    "id": 60,
+    "text": "把答案交给行动，而不是交给想象。",
+    "sub": "做一点，比想一万次有用",
+    "category": "行动",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 1
+  },
+  {
+    "id": 61,
+    "text": "你会遇到一个让你不用伪装的人。",
+    "sub": "在那之前，先好好爱自己",
+    "category": "感情",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 8
+  },
+  {
+    "id": 62,
+    "text": "这扇门关上了，是怕你走回旧的房间。",
+    "sub": "新的门正在别处亮着灯",
+    "category": "释放",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 6
+  },
+  {
+    "id": 63,
+    "text": "你的耐心会换来一个惊喜。",
+    "sub": "再等一小会儿",
+    "category": "希望",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 4
+  },
+  {
+    "id": 64,
+    "text": "别把一段糟糕的日子，过成糟糕的一生。",
+    "sub": "情绪会过去，你也会好起来",
+    "category": "疗愈",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 2
+  },
+  {
+    "id": 65,
+    "text": "有些事不必问值不值得。",
+    "sub": "你当时愿意，就值得",
+    "category": "释怀",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 9
+  },
+  {
+    "id": 66,
+    "text": "去表达吧，沉默不会替你留下任何人。",
+    "sub": "真诚地说出来",
+    "category": "感情",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 7
+  },
+  {
+    "id": 67,
+    "text": "别站在原地等一个不会来的人。",
+    "sub": "转身也是一种前进",
+    "category": "释放",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 5
+  },
+  {
+    "id": 68,
+    "text": "你其实早就知道该怎么做了。",
+    "sub": "只是需要有人对你说：去吧",
+    "category": "内心",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 3
+  },
+  {
+    "id": 69,
+    "text": "今天的一个小改变，会带来明年的大不同。",
+    "sub": "从最小的一步开始",
+    "category": "成长",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 1
+  },
+  {
+    "id": 70,
+    "text": "别低估被你忽略的那份热爱。",
+    "sub": "它会带你走很远",
+    "category": "事业",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 8
+  },
+  {
+    "id": 71,
+    "text": "答案会来，但不会在你焦虑的时候来。",
+    "sub": "先把手里的事做完",
+    "category": "希望",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 6
+  },
+  {
+    "id": 72,
+    "text": "你值得拥有一个不需要猜的未来。",
+    "sub": "明亮、坦荡、向前",
+    "category": "希望",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 4
+  },
+  {
+    "id": 73,
+    "text": "有个人正在偷偷为你准备惊喜。",
+    "sub": "保持期待",
+    "category": "缘分",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 2
+  },
+  {
+    "id": 74,
+    "text": "别急着否定一件新事物。",
+    "sub": "给好奇心一次机会",
+    "category": "成长",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 9
+  },
+  {
+    "id": 75,
+    "text": "如果现在很累，就先停下来。",
+    "sub": "休息也是前进的一部分",
+    "category": "疗愈",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 7
+  },
+  {
+    "id": 76,
+    "text": "把目光从别人身上收回来。",
+    "sub": "你的剧本只由你主演",
+    "category": "内心",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 5
+  },
+  {
+    "id": 77,
+    "text": "那个你以为来日方长的人，现在就联系吧。",
+    "sub": "别让等待变成遗憾",
+    "category": "缘分",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 3
+  },
+  {
+    "id": 78,
+    "text": "你终会站在自己曾经仰望的地方。",
+    "sub": "一步一步来",
+    "category": "事业",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 1
+  }
+]
