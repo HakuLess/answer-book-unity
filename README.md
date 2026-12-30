@@ -2,6 +2,9 @@
 
 在 PICO 空间中翻开一本发光的 3D 魔法书，把此刻最想知道的问题交给它，收下一句属于你的答案。
 
+- 仓库：https://github.com/HakuLess/answer-book-unity
+- 分支：`feature/unity-v1`
+
 本项目使用 **Unity 6000.3.31f1 + PICO Spatial 模式 + URP** 实现，面向 PICO VibeLab 上架。
 
 ![closed](docs/images/preview_closed.png)
