@@ -11,11 +11,19 @@
 ![closed](docs/images/preview_closed.png)
 ![open](docs/images/preview_open.png)
 
+## 答案数据来源与版权
+
+- 全部 **100 条中文答案均为本项目原创撰写**（最早在安卓原型 `answer-book` 的 `AnswerData.kt` 中编写，Unity 版迁移到 `tools/gen_art.py` 的 `ANSWERS` 列表与 `Assets/Resources/AnswerBook/answers.json`）。
+- 内容由 `tools/gen_art.py` 在构建前**离线烘焙**为答案页 JPG 与 `answers.json`，随 APK 打包；**运行时不发起任何网络请求**，不依赖账号、服务器或第三方接口。
+- 网上确实存在“答案之书”相关开源仓库，例如 `tbdavid2019/answerbook-api`（Cloudflare Workers API，内含“原版 350 条解答”）和 `kztera/the_book_of_answers_flutter`（注明基于 Carol Bolt 的 *The Book of Answers*）。这些项目大多是原版图书文案的整理/复刻，未见明确的商用授权；上架商店存在版权风险，因此**未采用**，本项目答案保持原创。
+- 如需扩充答案库，请继续在 `tools/gen_art.py` 的 `ANSWERS` 中追加原创文案并同步 `AnswerBookGame.AnswerCount`，不要直接复制第三方书籍或数据集。
+
 ## 核心体验
 
 - **3D 魔法书**：合书悬浮、星空封面、金色边框、翻书展开动画、动态翻页卡片
 - **炫丽动效**：双层旋转魔法阵、地面法阵、环绕水晶球、星尘粒子、揭晓光爆与光效呼吸
-- **79 条中文答案**：覆盖内心、感情、成长、勇气、希望、事业、疗愈、缘分、选择、行动、释放等主题
+- **100 条中文答案**：覆盖内心、感情、成长、勇气、希望、事业、疗愈、缘分、选择、行动、释放等主题
+- **不重复提问**：抽题时自动避开最近 20 条历史答案，保证每次翻开都有新鲜感
 - **每一条答案专属页面**：程序化排版与纹理烘焙，带提示语、幸运色、幸运数字与页码
 - **轻交互**：轻点任意处或单次捏合即可翻开 / 再问一次；无手柄按键、无复杂手势
 - **本地记录**：最近 20 条答案、累计翻书次数保存在 PlayerPrefs
@@ -33,7 +41,7 @@ Assets/
     AnswerBookGame.cs          # 游戏状态机、输入、动画、音效、存档
   Resources/AnswerBook/
     cover.jpg / page_left.jpg  # 封面与左页
-    pages/page_00..78.jpg      # 79 条答案页面
+    pages/page_00..99.jpg      # 100 条答案页面
     magic_circle.png / spark.png / hint_*.png
     answers.json
   Scenes/Game.unity            # 主场景（由场景构建器生成）

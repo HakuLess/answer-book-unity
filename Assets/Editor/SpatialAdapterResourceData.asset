@@ -20,10 +20,10 @@ MonoBehaviour:
     path: SpatialAdapterExport/Assets/Generated/Materials/RoseGlow.mat.glb
   - resource: {fileID: 2100000, guid: ba5fedf6acbfb42d0907c102f58a99ce, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/PageEdge.mat.glb
-  - resource: {fileID: 2100000, guid: 31b03369ff8304b1e99e407017b117a5, type: 2}
-    path: SpatialAdapterExport/Assets/Generated/Materials/Leather.mat.glb
   - resource: {fileID: 2100000, guid: 1a652d3b53e0540c3a8b86001bac54c1, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/LeatherDark.mat.glb
+  - resource: {fileID: 2100000, guid: 31b03369ff8304b1e99e407017b117a5, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/Leather.mat.glb
   - resource: {fileID: 2100000, guid: 80618c63d59ff430fab87b3a3bf7eb51, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/GoldMetal.mat.glb
   - resource: {fileID: 2100000, guid: 3d4d2c2ec13fd4c729383e529d70aaa3, type: 2}
@@ -40,10 +40,10 @@ MonoBehaviour:
     path: SpatialAdapterExport/Assets/Generated/Materials/FlipPage.mat.glb
   - resource: {fileID: 2100000, guid: 6b545d05bfa5d41a3814eedc547b56ce, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/AuraCircle.mat.glb
-  - resource: {fileID: 2100000, guid: 57ad1988e3a05433c90d0cbf0abcc408, type: 2}
-    path: SpatialAdapterExport/Assets/Generated/Materials/Spark.mat.glb
   - resource: {fileID: 2100000, guid: 4ec3bfca2be294d7098845dfc1663905, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/PageAnswer.mat.glb
+  - resource: {fileID: 2100000, guid: 57ad1988e3a05433c90d0cbf0abcc408, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/Spark.mat.glb
   - resource: {fileID: 2100000, guid: 294dd15987c6f467e8696858e15a8bc2, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/CyanGlow.mat.glb
   ShaderGraphLookUps: []

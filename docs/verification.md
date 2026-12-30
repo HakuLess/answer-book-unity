@@ -86,3 +86,41 @@ AB_REVEAL id=13 count=5 history=13,8,45,22,45
 - 关闭 `m_exportShaderGraphs`，满足 SpatialAdapter 导出前置条件。
 - 修复 `BeginFlip()` 未重置 `_revealed` 导致第二次翻页不触发揭晓/存档的问题。
 - 调整封面与灯光方案，解决封面过曝/遮挡问题。
+
+## 2026-12-30 · 第一轮优化（题库扩充 + 视觉 / 交互打磨）
+
+### 变更
+
+- 答案库 79 → 100 条（新增 21 条原创答案），`AnswerBookGame.AnswerCount = 100`，`tools/gen_art.py` 重新烘焙 100 张答案页、`answers.json` 与页码
+- 抽题去重：`PickNextId()` 读取本地 `ab_history`，自动避开最近 20 条历史答案（跨会话生效）
+- 封面提亮：`cover.jpg` 渐变由 (22,10,48)→(58,22,86) 提升至 (32,15,66)→(78,32,116)
+- 提示牌文案统一：展开态提示改为“轻点 或 捏合 · 再问一次”
+- 环绕水晶轨道半径 0.62 → 0.74，减少对展开页文字的遮挡
+- 编辑器预览补充粒子模拟与展开态提示贴图；移除调试方法 `RenderIsolationTests()`
+
+### 真机自动化验证（`Builds/answerbook.apk`，约 74.4 MB）
+
+```
+AB_SAVE load last=43 count=6 historyLen=16
+AB_STATE opening id=3 coverTex=True
+AB_REVEAL id=3 count=7 history=3,43,13,8,45,22,45
+AB_STATE flipping from=3 to=53
+AB_REVEAL id=53 count=8 ...
+AB_STATE flipping from=53 to=96
+AB_REVEAL id=96 count=9 ...
+AB_STATE flipping from=96 to=9
+AB_REVEAL id=9 count=10 ...
+AB_STATE flipping from=9 to=34
+AB_REVEAL id=34 count=11 ...
+```
+
+| 项目 | 结果 |
+|---|---|
+| 构建 / 安装 | 通过，APK 约 74.4 MB，`AB_BUILD result=Succeeded errors=0` |
+| 启动 / 引用解析 | 通过，无异常 |
+| 100 题库加载 | 通过，抽到 `id=96`（新页面）正常显示 |
+| 抽题去重 | 通过，5 次揭晓 `3/53/96/9/34` 与历史 `3,43,13,8,45,22,45` 无重复 |
+| 帧率 | 稳定 **72 FPS** |
+| 存档累计 | 通过，`count` 6 → 11，`history` 递增并截断 20 条 |
+| 崩溃 / 异常 | 无（无 NullReference / FATAL / PxrPlatform 错误） |
+| FOV 视觉验收 | 仍待补采：头显在桌面，系统提示“距离障碍物过近”并隐藏虚拟内容；本轮视觉效果以同进程编辑器预览（`docs/images`）为准 |

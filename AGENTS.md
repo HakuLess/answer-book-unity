@@ -38,7 +38,8 @@
    - 材质由 `BuildScene()` 重新生成到 `Assets/Generated/Materials/`。编辑器批处理预览必须与场景构建在同一进程执行（`BuildSceneAndPreviews`）；单独新进程里直接 `RenderPreview` 可能出现 URP 材质/纹理未热加载的假象，不代表真机效果。
    - `AnswerBookGame` 运行时会克隆并替换 RightPage / FlipPage / HintPlaque / AuraCircle 的材质参数，动画依赖 Transform 与 Material 动态同步。
 5. **答案页面动态贴图**
-   - 79 张页面 JPG 放在 `Assets/Resources/AnswerBook/pages/`，按需 `Resources.Load<Texture2D>`，避免一次性常驻 70+ 张贴图内存。
+   - 100 张页面 JPG 放在 `Assets/Resources/AnswerBook/pages/`，按需 `Resources.Load<Texture2D>`，避免一次性常驻 100 张贴图内存。
+   - 答案总数为 `AnswerBookGame.AnswerCount = 100`，必须与 `tools/gen_art.py` 的 `ANSWERS` 条目数及 `pages/` 页数一致；增大题库时三处同步。
    - 运行时通过 `material.SetTexture("_BaseMap", tex)` 切换页面。
 
 ## 构建 / 预览 / 真机验证
@@ -106,7 +107,7 @@ python3 /Users/bytedance/.trae-cn/skills/pico-visual-automation/scripts/gui_visu
   - 程序化创建场景：Spatial Camera prefab、3D 书本（封面 Quad + 封面配重/书页块/书脊/外壳）、翻页枢轴、双层魔法阵、8 个环绕水晶、3 盏灯（1 平行光 + 2 点光）、环境/爆发粒子、提示牌、AudioListener/AudioSource
   - 视觉走暗紫 + 鎏金 + 极光青配色；答案本体为离线烘焙中文页面
 - `tools/gen_art.py`
-  - 用 Pillow 生成 79 张答案页、左页、封面、图标、魔法阵、粒子、提示牌与 `answers.json`
+  - 用 Pillow 生成 100 张答案页、左页、封面、图标、魔法阵、粒子、提示牌与 `answers.json`
   - 中文使用 macOS 系统字体，不依赖外部素材
 
 ## 产品与视觉约束
@@ -116,6 +117,7 @@ python3 /Users/bytedance/.trae-cn/skills/pico-visual-automation/scripts/gui_visu
 - 文案以简体中文为主，保留英文品牌副标题 `THE BOOK OF ANSWERS`
 - 视觉要求：暗夜魔法书氛围、鎏金边框、星尘粒子、强烈揭晓反馈；避免低清、避免只像平面卡片
 - 所有美术/音频均为程序化生成，不引入版权不明素材
+- **答案数据来源**：100 条答案均为本项目原创文案，最早在安卓原型 `answer-book/.../AnswerData.kt` 撰写，Unity 版维护在 `tools/gen_art.py` 的 `ANSWERS` 与 `Assets/Resources/AnswerBook/answers.json`；离线烘焙、无网络请求、无第三方数据依赖。不要引入 Carol Bolt《The Book of Answers》或 GitHub 复刻仓库的文案（未获商用授权，上架有版权风险）
 
 ## 设备与协作规则
 
@@ -131,6 +133,7 @@ python3 /Users/bytedance/.trae-cn/skills/pico-visual-automation/scripts/gui_visu
 - [x] PICO Spatial 工程跑通、SpatialAdapter 场景与材质导出、APK 构建成功
 - [x] 真机运行：72 FPS、状态机与存档闭环（autodemo 全流程）
 - [x] 视觉素材烘焙、场景编辑器预览
+- [x] 第一轮优化：答案库 79→100、避开最近 20 条历史的抽题去重、封面提亮、提示牌文案统一、水晶轨道外扩避免遮挡答案、预览含粒子与展开态提示、移除调试隔离渲染代码
 - [ ] 头显佩戴 / 空旷环境 FOV 视觉验收与上架截图（当前桌面障碍物遮挡）
 - [ ] 真人手势（轻点/捏合）与音频听感验收
 - [ ] 动态贴图在 Spatial Engine 端的实际显示确认（runtime 日志已确认 `coverTex=True`、材质已切换）

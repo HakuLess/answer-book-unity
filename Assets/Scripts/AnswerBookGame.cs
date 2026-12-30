@@ -31,7 +31,7 @@ namespace AnswerBook
         public ParticleSystem ambientParticles;
         public ParticleSystem burstParticles;
 
-        private const int AnswerCount = 79;
+        private const int AnswerCount = 100;
         private const float CoverClosedX = -0.1875f;
         private const float CoverOpenX = 0.0f;
 
@@ -290,9 +290,19 @@ namespace AnswerBook
 
         private int PickNextId()
         {
+            var recent = new HashSet<int>();
+            if (!string.IsNullOrEmpty(_history))
+            {
+                foreach (var part in _history.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    int v;
+                    if (int.TryParse(part, NumberStyles.Integer, CultureInfo.InvariantCulture, out v)) recent.Add(v);
+                }
+            }
+            if (recent.Count >= AnswerCount - 8) recent.Clear();
             int id = _rng.Next(AnswerCount);
             int guard = 0;
-            while (id == _currentId && guard++ < 12) id = _rng.Next(AnswerCount);
+            while ((id == _currentId || recent.Contains(id)) && guard++ < 64) id = _rng.Next(AnswerCount);
             return id;
         }
 
@@ -582,10 +592,10 @@ namespace AnswerBook
                 {
                     if (orbs[i] == null) continue;
                     float phase = _clock * (0.55f + i * 0.08f) + i * 1.7f;
-                    float radius = 0.62f + 0.05f * Mathf.Sin(_clock * 0.7f + i);
-                    float y = 0.06f + Mathf.Sin(phase * 0.8f + i) * 0.22f;
-                    orbs[i].localPosition = new Vector3(Mathf.Cos(phase) * radius, y, Mathf.Sin(phase) * radius * 0.75f);
-                    orbs[i].localScale = Vector3.one * (0.028f + 0.012f * Mathf.Sin(phase * 1.7f + i) + 0.02f * _pulse);
+                    float radius = 0.74f + 0.05f * Mathf.Sin(_clock * 0.7f + i);
+                    float y = 0.06f + Mathf.Sin(phase * 0.8f + i) * 0.24f;
+                    orbs[i].localPosition = new Vector3(Mathf.Cos(phase) * radius, y, Mathf.Sin(phase) * radius * 0.72f);
+                    orbs[i].localScale = Vector3.one * (0.026f + 0.011f * Mathf.Sin(phase * 1.7f + i) + 0.02f * _pulse);
                 }
             }
             if (hintQuad != null)

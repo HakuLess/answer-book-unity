@@ -709,5 +709,194 @@
     "luckyColorName": "珊瑚橙",
     "luckyColorHex": "#FF9A6B",
     "luckyNumber": 1
+  },
+  {
+    "id": 79,
+    "text": "别急着让所有人满意，先让自己安心。",
+    "sub": "你的感受同样值得被认真对待",
+    "category": "内心",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 8
+  },
+  {
+    "id": 80,
+    "text": "你迈出的那一步，比你想的更有分量。",
+    "sub": "别小看自己的行动力",
+    "category": "行动",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 6
+  },
+  {
+    "id": 81,
+    "text": "有些话现在不说，以后会变成遗憾。",
+    "sub": "今天就把那句感谢说出口",
+    "category": "感情",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 4
+  },
+  {
+    "id": 82,
+    "text": "你不是不够好，只是还没遇到对的人。",
+    "sub": "别因为一次落空否定自己",
+    "category": "感情",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 2
+  },
+  {
+    "id": 83,
+    "text": "把心放宽一点，很多事没有那么糟。",
+    "sub": "给事情一个变好的可能",
+    "category": "疗愈",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 9
+  },
+  {
+    "id": 84,
+    "text": "那个你拖延很久的事，其实只差一个开头。",
+    "sub": "先做五分钟再说",
+    "category": "行动",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 7
+  },
+  {
+    "id": 85,
+    "text": "你比自己想象的更抗压。",
+    "sub": "走过去，就是新的你",
+    "category": "勇气",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 5
+  },
+  {
+    "id": 86,
+    "text": "别在别人的剧本里跑龙套。",
+    "sub": "去写你自己的那一章",
+    "category": "成长",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 3
+  },
+  {
+    "id": 87,
+    "text": "答案有时就藏在一句诚实的“我不知道”里。",
+    "sub": "允许不确定，才有新可能",
+    "category": "内心",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 1
+  },
+  {
+    "id": 88,
+    "text": "机会不会敲门，它只会在你走近时出现。",
+    "sub": "今天多走一步",
+    "category": "事业",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 8
+  },
+  {
+    "id": 89,
+    "text": "好好的告别，也是爱的一部分。",
+    "sub": "感谢曾经的陪伴",
+    "category": "释放",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 6
+  },
+  {
+    "id": 90,
+    "text": "你的情绪不是麻烦，它在提醒你。",
+    "sub": "听见它，才能安顿它",
+    "category": "疗愈",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 4
+  },
+  {
+    "id": 91,
+    "text": "别怕重新选择，路是走出来的。",
+    "sub": "方向可以调整，脚步不用停",
+    "category": "选择",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 2
+  },
+  {
+    "id": 92,
+    "text": "会有一个人，认真听完你想说的话。",
+    "sub": "你的声音值得被听见",
+    "category": "缘分",
+    "luckyColorName": "极光青",
+    "luckyColorHex": "#63F5FF",
+    "luckyNumber": 9
+  },
+  {
+    "id": 93,
+    "text": "今天也要为自己做一件开心的小事。",
+    "sub": "快乐不需要理由",
+    "category": "疗愈",
+    "luckyColorName": "紫罗兰",
+    "luckyColorHex": "#B388FF",
+    "luckyNumber": 7
+  },
+  {
+    "id": 94,
+    "text": "别用忙碌逃避那个真正该面对的问题。",
+    "sub": "停下来，看清楚",
+    "category": "内心",
+    "luckyColorName": "珊瑚橙",
+    "luckyColorHex": "#FF9A6B",
+    "luckyNumber": 5
+  },
+  {
+    "id": 95,
+    "text": "你许过的愿，正在悄悄靠近。",
+    "sub": "继续相信，也继续努力",
+    "category": "希望",
+    "luckyColorName": "薄荷绿",
+    "luckyColorHex": "#7DFFD1",
+    "luckyNumber": 3
+  },
+  {
+    "id": 96,
+    "text": "把批评当成镜子，而不是判决书。",
+    "sub": "能改的改，能放的放",
+    "category": "成长",
+    "luckyColorName": "星夜蓝",
+    "luckyColorHex": "#5B8CFF",
+    "luckyNumber": 1
+  },
+  {
+    "id": 97,
+    "text": "勇敢不是不害怕，而是害怕也愿意试试。",
+    "sub": "带着心慌也往前走",
+    "category": "勇气",
+    "luckyColorName": "鎏金",
+    "luckyColorHex": "#FFD27A",
+    "luckyNumber": 8
+  },
+  {
+    "id": 98,
+    "text": "有些付出值得，是因为你问心无愧。",
+    "sub": "不必等回报来证明",
+    "category": "释怀",
+    "luckyColorName": "月白",
+    "luckyColorHex": "#F4F1FF",
+    "luckyNumber": 6
+  },
+  {
+    "id": 99,
+    "text": "门关得再紧，也记得给自己留一扇窗。",
+    "sub": "别把希望也锁起来",
+    "category": "希望",
+    "luckyColorName": "玫瑰粉",
+    "luckyColorHex": "#FF7EB6",
+    "luckyNumber": 4
   }
 ]

@@ -9,7 +9,13 @@
 - 场景：赛博 / 暗夜魔法书房
 - 玩法：翻书 → 揭晓答案 → 再次提问
 - 特点：**不依赖手柄按键、不做复杂手势**，以 3D 建模、魔法阵、星尘粒子和揭晓光效为主要卖点
-- 内容：79 条中文答案，每条都有专属页面、提示语、幸运色与幸运数字
+- 内容：100 条中文答案，每条都有专属页面、提示语、幸运色与幸运数字
+
+### 答案数据来源
+
+- 100 条答案全部为本项目**原创撰写**：最早为安卓原型 `answer-book/.../AnswerData.kt` 编写，Unity 版迁移至 `tools/gen_art.py` 的 `ANSWERS` 与 `Assets/Resources/AnswerBook/answers.json`。
+- 素材在构建前**离线烘焙**为页面 JPG，随 APK 打包；**运行时不发任何网络请求**，不依赖账号、服务端或公共开放数据。
+- 网上确有同类开源项目（如 GitHub `tbdavid2019/answerbook-api` 的“原版 350 条解答”、`kztera/the_book_of_answers_flutter` 基于 Carol Bolt 原书），但多为原版图书文案的复刻且无明确商用授权，上架商店有版权风险，因此未采用。
 
 ## 二、技术方案
 
@@ -30,8 +36,9 @@
 - **展开动画**：封面绕书脊翻转、书体居中、右页弹入
 - **翻页动画**：页面卡片绕书脊翻转 172°，中途切换新答案页面
 - **魔法动效**：竖向星盘光环、水平地面法阵、8 颗环绕发光水晶、环境星尘与揭晓爆发粒子、灯光呼吸与揭晓脉冲
-- **页面美术**：79 张 720×960 答案页面（暗夜羊皮纸、鎏金边框、分类徽章、主答案、提示语、幸运色/数字、页码）
-- **操作提示**：底部悬浮提示牌，合书态显示“轻点 或 捏合 · 翻开答案之书”，展开后切换为“再次轻点 · 向书提问”
+- **页面美术**：100 张 720×960 答案页面（暗夜羊皮纸、鎏金边框、分类徽章、主答案、提示语、幸运色/数字、页码）
+- **操作提示**：底部悬浮提示牌，合书态显示“轻点 或 捏合 · 翻开答案之书”，展开后切换为“轻点 或 捏合 · 再问一次”
+- **抽题去重**：自动避开最近 20 条历史答案，避免连续翻到重复内容
 
 ![合书态](preview_closed)
 ![展开态](preview_open)
@@ -41,7 +48,7 @@
 - `Assets/Scripts/AnswerBookGame.cs`：状态机（Closed → Opening → Open → Flipping → Open）、输入、动画、粒子与灯光、音效、存档、自动演示
 - `Assets/Editor/AnswerBookSceneBuilder.cs`：程序化搭建场景与材质（不手改 Game.unity）
 - `Assets/Editor/BuildTools.cs`：一键构建 APK / 渲染预览
-- `Assets/Resources/AnswerBook/`：封面、左页、79 张答案页、魔法阵、星尘、提示牌
+- `Assets/Resources/AnswerBook/`：封面、左页、100 张答案页、魔法阵、星尘、提示牌
 - `tools/gen_art.py`：程序化生成全部视觉素材（Pillow + macOS 中文字体）
 - `Packages/com.plattar.unitygltf`、`Packages/com.unity.formats.usd`：SpatialAdapter 导出依赖（已内嵌，避免依赖网络）
 - `Assets/Plugins/Android/arm64-v8a/libPxrPlatform.so`：PICO 平台原生库
@@ -100,5 +107,28 @@ Unity 批处理构建命令：
 
 - 仓库地址：https://github.com/HakuLess/answer-book-unity
 - 分支：`feature/unity-v1`
-- 代码提交：`f1ab5f7`（首版：Unity 3D 魔法书 + 79 条答案页 + 轻交互）
+- 代码提交：`f1ab5f7`（首版：Unity 3D 魔法书 + 79 条答案页 + 轻交互）；后续优化见 `feature/unity-v1` 最新提交
 - 仓库内文档：`README.md`、`AGENTS.md`、`docs/verification.md`
+
+## 九、2026-12-30 第一轮优化与答案数据来源
+
+### 本轮优化
+
+- 答案库 79 → 100 条（新增 21 条原创答案，同步重新烘焙 100 张答案页与 `answers.json`）
+- 抽题去重：自动避开最近 20 条历史答案，跨会话生效
+- 封面提亮；环绕水晶轨道外扩，减少对答案页文字的遮挡
+- 展开态提示牌统一为“轻点 或 捏合 · 再问一次”
+- 编辑器预览补充环境粒子与展开态提示，更新 `docs/images` 预览图
+- 移除调试隔离渲染方法，构建与运行日志零错误
+
+### 真机验证（APK 约 74.4 MB）
+
+- `AB_SAVE load last=43 count=6 historyLen=16`，连续 5 次揭晓 id=3/53/96/9/34（含新页 page_96），与历史无重复
+- 稳定 72 FPS，存档 count 6 → 11，无崩溃/异常
+- FOV 视野截屏仍受桌面“距离障碍物过近”遮挡，待佩戴/空旷环境补采
+
+### 答案数据来源
+
+- 100 条答案全部为本项目**原创撰写**，最早在安卓原型 `AnswerData.kt` 中编写，Unity 版迁移到 `tools/gen_art.py` 与 `Assets/Resources/AnswerBook/answers.json`
+- 构建前**离线烘焙**为页面 JPG 并随 APK 打包，**运行时不发起网络请求**，不依赖账号、服务端或公共数据
+- 网上开源项目（如 `tbdavid2019/answerbook-api` 的“原版 350 条解答”、`kztera/the_book_of_answers_flutter` 基于 Carol Bolt 原书）多为原版图书文案复刻且无明确商用授权，存在版权风险，未采用

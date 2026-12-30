@@ -120,7 +120,8 @@ namespace AnswerBook.Editor
             var orbs = new List<Transform>();
             for (int i = 0; i < 8; i++)
             {
-                var orb = Sphere(orbRoot.transform, "Orb" + i, new Vector3(Mathf.Cos(i * 0.8f) * 0.36f, Mathf.Sin(i * 1.3f) * 0.18f, Mathf.Sin(i * 0.8f) * 0.26f), Vector3.one * 0.03f, orbMats[i % orbMats.Length]);
+                float ph = i * 1.7f;
+                var orb = Sphere(orbRoot.transform, "Orb" + i, new Vector3(Mathf.Cos(ph) * 0.74f, 0.06f + Mathf.Sin(ph * 0.8f + i) * 0.24f, Mathf.Sin(ph) * 0.74f * 0.72f), Vector3.one * 0.028f, orbMats[i % orbMats.Length]);
                 orbs.Add(orb.transform);
             }
 
@@ -425,6 +426,24 @@ namespace AnswerBook.Editor
                     if (rightPage != null) rightPage.localScale = new Vector3(PageW, PageH, 1f);
                 }
             }
+            var hintGo = root != null ? root.transform.Find("HintQuad") : null;
+            if (hintGo != null)
+            {
+                var hr = hintGo.GetComponent<Renderer>();
+                var htex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/AnswerBook/" + (mode == 1 ? "hint_open.png" : "hint_idle.png"));
+                if (hr != null && htex != null)
+                {
+                    var hm = hr.material;
+                    hm.SetTexture("_BaseMap", htex);
+                }
+            }
+            if (root != null)
+            {
+                foreach (var ps in root.GetComponentsInChildren<ParticleSystem>())
+                {
+                    try { ps.Simulate(4.5f, true, true); } catch { }
+                }
+            }
             var aura = root != null ? root.transform.Find("AuraRing") : null;
             if (aura != null) { aura.localRotation = Quaternion.Euler(90f, 0f, 0f); aura.localScale = new Vector3(0.78f, 0.78f, 1f); }
             var back = root != null ? root.transform.Find("BackRing") : null;
@@ -454,71 +473,6 @@ namespace AnswerBook.Editor
             Object.DestroyImmediate(rt);
             Object.DestroyImmediate(camGo);
             Debug.Log("AB_PREVIEW saved " + outPath);
-        }
-        public static void RenderIsolationTests()
-        {
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-            var root = GameObject.Find("AnswerBookWorld");
-            var bookRoot = root.transform.Find("BookRoot");
-            var coverPivot = root.transform.Find("BookRoot/CoverPivot");
-            var openGroup = root.transform.Find("BookRoot/OpenGroup");
-            var closedExtras = root.transform.Find("BookRoot/ClosedExtras");
-            var flipPivot = root.transform.Find("BookRoot/FlipPivot");
-            bookRoot.localPosition = new Vector3(ClosedX, BookY, 0f);
-            coverPivot.localRotation = Quaternion.identity;
-            coverPivot.localPosition = Vector3.zero;
-            openGroup.localScale = Vector3.one * 0.0001f;
-            closedExtras.localScale = Vector3.one;
-            flipPivot.localScale = Vector3.one * 0.0001f;
-            var aura = root.transform.Find("AuraRing"); if (aura != null) { aura.localRotation = Quaternion.Euler(90f,0f,0f); aura.localScale = new Vector3(0.78f,0.78f,1f); }
-            var back = root.transform.Find("BackRing"); if (back != null) { back.localRotation = Quaternion.Euler(0f,0f,12f); back.localScale = new Vector3(0.84f,0.84f,1f); }
-            var cf = root.transform.Find("BookRoot/CoverPivot/CoverFront");
-            var all = Object.FindObjectsOfType<Renderer>();
-            var baseSet = new System.Collections.Generic.HashSet<Renderer> { cf.GetComponent<Renderer>() };
-            var names = new[] { "NONE", "ClosedExtras", "CoverStud", "SpineBand", "BackRing", "AuraRing", "HintQuad", "OrbRoot", "Particles", "OpenGroup", "ALL" };
-            var camGo = new GameObject("IsoCam");
-            var cam = camGo.AddComponent<Camera>();
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.025f,0.015f,0.06f,1f);
-            cam.fieldOfView = 36f; cam.nearClipPlane = 0.05f; cam.farClipPlane = 20f;
-            cam.transform.position = new Vector3(0f, 0f, -1.55f);
-            cam.transform.LookAt(new Vector3(0f, -0.03f, 0f));
-            var rt = new RenderTexture(640, 360, 24, RenderTextureFormat.ARGB32);
-            cam.targetTexture = rt;
-            for (int i = 0; i < names.Length; i++)
-            {
-                foreach (var rr in all) rr.enabled = baseSet.Contains(rr);
-                var nm = names[i];
-                if (nm == "ALL") { foreach (var rr in all) rr.enabled = true; }
-                else if (nm != "NONE")
-                {
-                    foreach (var rr in all)
-                    {
-                        var p = rr.name;
-                        bool match = nm == "ClosedExtras" ? (p == "ClosedPages" || p == "ClosedSpine" || p == "BackCover")
-                            : nm == "CoverStud" ? p == "CoverStud"
-                            : nm == "SpineBand" ? (p == "SpineBandTop" || p == "SpineBandBottom")
-                            : nm == "BackRing" ? p == "BackRing"
-                            : nm == "AuraRing" ? p == "AuraRing"
-                            : nm == "HintQuad" ? p == "HintQuad"
-                            : nm == "OrbRoot" ? (p.StartsWith("Orb"))
-                            : nm == "Particles" ? rr is ParticleSystemRenderer
-                            : nm == "OpenGroup" ? (p == "LeftPage" || p == "RightPage" || p == "BackCover")
-                            : false;
-                        if (match) rr.enabled = true;
-                    }
-                }
-                cam.Render();
-                RenderTexture.active = rt;
-                var tex = new Texture2D(640, 360, TextureFormat.RGB24, false);
-                tex.ReadPixels(new Rect(0, 0, 640, 360), 0, 0); tex.Apply();
-                File.WriteAllBytes("/tmp/ab_iso_" + i + "_" + nm + ".png", tex.EncodeToPNG());
-                RenderTexture.active = null;
-            }
-            cam.targetTexture = null;
-            Object.DestroyImmediate(rt);
-            Object.DestroyImmediate(camGo);
-            Debug.Log("AB_ISO done");
         }
     }
 }
