@@ -450,4 +450,309 @@ d.polygon(pts, outline=(255,232,190,230))
 f=font(FONT_HEAD, 150)
 d.text((cx-d.textlength("答",font=f)/2, cy-84), "答", font=f, fill=(255,242,214,255))
 ic.save(os.path.join(ART,"icon.png"))
+
+# ---------- Witch spirit guide + spell FX (round 2) ----------
+S = 2
+WW, WH = 900, 1300
+
+def _lerp_c(stops, t):
+    t = max(0.0, min(1.0, t))
+    for i in range(len(stops) - 1):
+        p0, c0 = stops[i]; p1, c1 = stops[i + 1]
+        if t <= p1 or i == len(stops) - 2:
+            u = max(0.0, min(1.0, (t - p0) / max(1e-6, p1 - p0)))
+            return tuple(int(c0[k] + (c1[k] - c0[k]) * u) for k in range(len(c0)))
+    return stops[-1][1]
+
+def _bez(p0, p1, p2, p3, n=24):
+    pts = []
+    for i in range(n + 1):
+        t = i / n; mt = 1 - t
+        pts.append((mt**3*p0[0] + 3*mt*mt*t*p1[0] + 3*mt*t*t*p2[0] + t**3*p3[0],
+                    mt**3*p0[1] + 3*mt*mt*t*p1[1] + 3*mt*t*t*p2[1] + t**3*p3[1]))
+    return pts
+
+def _sc(pts):
+    return [(x * S, y * S) for x, y in pts]
+
+def _fill_poly(base, pts, stops, alpha=255, blur=0):
+    w, h = base.size
+    spts = _sc(pts)
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).polygon(spts, fill=alpha)
+    if blur: mask = mask.filter(ImageFilter.GaussianBlur(blur * S))
+    ys = [p[1] for p in spts]
+    y0 = max(0, int(min(ys))); y1 = min(h - 1, int(max(ys)))
+    g = Image.new("RGBA", (w, h), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    for y in range(y0, y1 + 1):
+        gd.line((0, y, w, y), fill=_lerp_c(stops, (y - y0) / max(1, (y1 - y0))))
+    g.putalpha(mask)
+    base.alpha_composite(g)
+    return mask
+
+def _fill_ellipse(base, box, stops, alpha=255, blur=0):
+    w, h = base.size
+    x0, y0, x1, y1 = [v * S for v in box]
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).ellipse((x0, y0, x1, y1), fill=alpha)
+    if blur: mask = mask.filter(ImageFilter.GaussianBlur(blur * S))
+    g = Image.new("RGBA", (w, h), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    ya, yb = int(y0), int(y1)
+    for y in range(max(0, ya), min(h - 1, yb) + 1):
+        gd.line((0, y, w, y), fill=_lerp_c(stops, (y - ya) / max(1, (yb - ya))))
+    g.putalpha(mask)
+    base.alpha_composite(g)
+    return mask
+
+def _stroke(base, pts, color, width, closed=False):
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    p = _sc(pts)
+    if closed: p = p + [p[0]]
+    d.line(p, fill=color, width=int(width * S), joint="curve")
+    r = width * S / 2
+    for x, y in p:
+        d.ellipse((x - r, y - r, x + r, y + r), fill=color)
+    base.alpha_composite(layer)
+
+def _outline_mask(base, pts, width, blur=0, closed=True):
+    mask = Image.new("L", base.size, 0)
+    d = ImageDraw.Draw(mask)
+    p = _sc(pts)
+    if closed: p = p + [p[0]]
+    d.line(p, fill=255, width=int(width * S), joint="curve")
+    for x, y in p:
+        r = width * S / 2
+        d.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    if blur: mask = mask.filter(ImageFilter.GaussianBlur(blur * S))
+    return mask
+
+def _glow_outline(base, pts, color, width, blur, strength=1.0, closed=True):
+    m = _outline_mask(base, pts, width, blur, closed).point(lambda v: int(min(255, v * strength)))
+    layer = Image.new("RGBA", base.size, color[:3] + (0,))
+    layer.putalpha(m)
+    base.alpha_composite(layer)
+
+def _ellipse_poly(cx, cy, rx, ry, rot=0.0, n=40):
+    pts = []
+    cr, sr = math.cos(rot), math.sin(rot)
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        x = rx * math.cos(a); y = ry * math.sin(a)
+        pts.append((cx + x * cr - y * sr, cy + x * sr + y * cr))
+    return pts
+
+def _star_pts(cx, cy, r_out, r_in, n=5, rot=-math.pi / 2):
+    pts = []
+    for k in range(2 * n):
+        a = rot + math.pi * k / n
+        r = r_out if k % 2 == 0 else r_in
+        pts.append((cx + math.cos(a) * r, cy + math.sin(a) * r))
+    return pts
+
+def _sparkle(base, cx, cy, r, color=(255, 230, 170, 235)):
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    cx *= S; cy *= S; r *= S
+    d.polygon([(cx, cy - r), (cx + r * 0.18, cy - r * 0.18), (cx + r, cy), (cx + r * 0.18, cy + r * 0.18),
+               (cx, cy + r), (cx - r * 0.18, cy + r * 0.18), (cx - r, cy), (cx - r * 0.18, cy - r * 0.18)], fill=color)
+    d.ellipse((cx - r * 0.22, cy - r * 0.22, cx + r * 0.22, cy + r * 0.22), fill=(255, 255, 255, 255))
+    base.alpha_composite(layer)
+
+por = Image.new("RGBA", (WW * S, WH * S), (0, 0, 0, 0))
+hair_l = _bez((368, 280), (300, 320), (252, 470), (284, 646)) + _bez((284, 646), (262, 700), (238, 742), (214, 776)) + _bez((214, 776), (262, 730), (308, 660), (340, 560)) + _bez((340, 560), (360, 470), (376, 380), (392, 300))
+_fill_poly(por, hair_l, [(0, (34, 17, 74, 255)), (0.6, (58, 32, 124, 255)), (1, (96, 64, 178, 255))])
+hair_r = _bez((492, 280), (560, 320), (608, 470), (576, 646)) + _bez((576, 646), (598, 700), (622, 742), (646, 776)) + _bez((646, 776), (598, 730), (552, 660), (520, 560)) + _bez((520, 560), (500, 470), (484, 380), (468, 300))
+_fill_poly(por, hair_r, [(0, (34, 17, 74, 255)), (0.6, (58, 32, 124, 255)), (1, (96, 64, 178, 255))])
+# staff
+_fill_poly(por, [(676, 1190), (694, 1190), (712, 320), (700, 320)], [(0, (74, 46, 96, 255)), (0.5, (126, 84, 142, 255)), (1, (206, 160, 120, 255))])
+_stroke(por, [(682, 1190), (704, 330)], (255, 214, 140, 150), 2)
+for _k in range(1, 12):
+    _t = _k / 12.0
+    _y = 1160 - _t * 820
+    _x = 683 + (704 - 683) * (1160 - _y) / 820
+    _stroke(por, [(_x - 10, _y + 6), (_x + 12, _y - 6)], (255, 214, 140, 190), 3)
+# cloak
+cloak = [(352, 430), (318, 500), (292, 585), (268, 690), (236, 800), (204, 915), (176, 1030), (150, 1128),
+         (158, 1188), (200, 1150), (242, 1196), (286, 1152), (336, 1204), (386, 1158), (436, 1208),
+         (488, 1160), (538, 1204), (590, 1156), (642, 1194), (688, 1130),
+         (666, 1030), (636, 920), (606, 812), (576, 700), (550, 588), (522, 500), (506, 430),
+         (480, 405), (430, 396), (380, 405)]
+_fill_poly(por, cloak, [(0, (80, 44, 154, 255)), (0.42, (56, 30, 120, 255)), (0.78, (34, 18, 80, 255)), (1, (18, 9, 44, 255))])
+_glow_outline(por, cloak, (110, 216, 255), 4.0, 5.0, 0.75)
+_stroke(por, cloak, (206, 178, 255, 175), 2.2, closed=True)
+for _fx, _wd, _col in [(-150, 12, (12, 7, 32, 120)), (-84, 8, (12, 7, 32, 95)), (18, 10, (12, 7, 32, 105)), (112, 14, (12, 7, 32, 120)), (186, 10, (12, 7, 32, 100))]:
+    _stroke(por, _bez((430 + _fx * 0.35, 520), (430 + _fx * 0.75, 720), (430 + _fx * 1.05, 980), (430 + _fx * 1.25, 1180)), _col, _wd)
+_rnd = random.Random(12)
+_cn = [(330, 890), (376, 952), (350, 1030), (420, 1068), (474, 1010), (528, 1056), (556, 960), (500, 914)]
+for _i in range(len(_cn) - 1):
+    if _rnd.random() < 0.85:
+        _stroke(por, [_cn[_i], _cn[_i + 1]], (255, 214, 140, 125), 1.4)
+for _p in _cn:
+    _layer = Image.new("RGBA", por.size, (0, 0, 0, 0))
+    ImageDraw.Draw(_layer).ellipse((_p[0] * S - 4 * S, _p[1] * S - 4 * S, _p[0] * S + 4 * S, _p[1] * S + 4 * S), fill=(255, 228, 170, 235))
+    por.alpha_composite(_layer)
+# crescent on skirt
+_sk = Image.new("RGBA", por.size, (0, 0, 0, 0)); _sd = ImageDraw.Draw(_sk)
+_cx, _cy, _r = 420 * S, 760 * S, 46 * S
+_sd.ellipse((_cx - _r, _cy - _r, _cx + _r, _cy + _r), fill=(255, 222, 152, 210))
+_sd.ellipse((_cx - _r * 0.42, _cy - _r * 1.02, _cx + _r * 1.15, _cy + _r * 0.72), fill=(0, 0, 0, 0))
+por.alpha_composite(_sk)
+# collar, neck, head
+collar = [(318, 452), (352, 420), (430, 404), (508, 420), (542, 452), (516, 486), (430, 462), (344, 486)]
+_fill_poly(por, collar, [(0, (92, 52, 174, 255)), (1, (44, 22, 98, 255))])
+_stroke(por, collar, (255, 214, 140, 175), 2.0, closed=True)
+_fill_poly(por, [(406, 372), (454, 372), (452, 424), (408, 424)], [(0, (186, 162, 240, 255)), (1, (126, 100, 194, 255))])
+_fill_ellipse(por, (430 - 64, 318 - 76, 430 + 64, 318 + 78), [(0, (242, 230, 255, 255)), (0.55, (210, 190, 255, 255)), (1, (150, 124, 224, 255))])
+_fill_ellipse(por, (430 - 66, 244, 430 + 66, 300), [(0, (24, 12, 52, 190)), (1, (24, 12, 52, 0))])
+_fill_ellipse(por, (374, 344, 402, 360), [(0, (255, 150, 200, 0)), (1, (255, 150, 200, 90))], blur=4)
+_fill_ellipse(por, (458, 344, 486, 360), [(0, (255, 150, 200, 0)), (1, (255, 150, 200, 90))], blur=4)
+eyes = [(402, 326, 0.18), (458, 326, -0.18)]
+_glow_layer = Image.new("RGBA", por.size, (0, 0, 0, 0)); _gd = ImageDraw.Draw(_glow_layer)
+for _ex, _ey, _rot in eyes:
+    _gd.polygon(_sc(_ellipse_poly(_ex, _ey, 17, 8.5, _rot)), fill=(110, 246, 255, 220))
+por.alpha_composite(_glow_layer.filter(ImageFilter.GaussianBlur(7 * S)))
+for _ex, _ey, _rot in eyes:
+    _layer = Image.new("RGBA", por.size, (0, 0, 0, 0)); _ld = ImageDraw.Draw(_layer)
+    _ld.polygon(_sc(_ellipse_poly(_ex, _ey, 15, 7.2, _rot)), fill=(206, 252, 255, 255))
+    _ld.polygon(_sc(_ellipse_poly(_ex, _ey, 6, 4.2, _rot)), fill=(255, 255, 255, 255))
+    por.alpha_composite(_layer)
+    _stroke(por, [(_ex - 16, _ey - 8), (_ex - 2, _ey - 14), (_ex + 15, _ey - 8)], (40, 22, 86, 230), 2.4)
+_stroke(por, [(388, 306), (404, 300), (420, 304)], (70, 44, 130, 220), 2.2)
+_stroke(por, [(440, 304), (456, 300), (472, 306)], (70, 44, 130, 220), 2.2)
+_sl = Image.new("RGBA", por.size, (0, 0, 0, 0))
+ImageDraw.Draw(_sl).arc(((430 - 14) * S, (360 - 12) * S, (430 + 14) * S, (360 + 16) * S), start=20, end=160, fill=(120, 62, 120, 200), width=int(2.6 * S))
+por.alpha_composite(_sl)
+# hat
+brim = _ellipse_poly(430, 258, 222, 50, -0.06, 64)
+_fill_poly(por, brim, [(0, (64, 33, 128, 255)), (0.5, (40, 20, 90, 255)), (1, (22, 11, 50, 255))])
+_glow_outline(por, brim, (176, 138, 255), 5.0, 8.0, 0.65)
+_stroke(por, brim, (255, 214, 140, 230), 3.0, closed=True)
+crown = _bez((334, 254), (346, 176), (404, 106), (500, 62)) + _bez((500, 62), (566, 34), (634, 46), (654, 96))[1:] + _bez((654, 96), (640, 112), (610, 96), (582, 96))[1:] + _bez((582, 96), (520, 104), (478, 150), (462, 200))[1:] + _bez((462, 200), (474, 230), (506, 248), (530, 254))[1:]
+_fill_poly(por, crown, [(0, (88, 50, 172, 255)), (0.5, (58, 31, 126, 255)), (1, (32, 17, 78, 255))])
+_glow_outline(por, crown, (170, 130, 255), 4.0, 7.0, 0.6)
+_stroke(por, crown, (255, 214, 140, 200), 2.2, closed=True)
+_band = _bez((340, 246), (388, 214), (472, 214), (520, 246)) + _bez((520, 266), (472, 236), (388, 236), (340, 266))
+_fill_poly(por, _band, [(0, (255, 228, 160, 255)), (1, (196, 138, 62, 255))])
+_stroke(por, _bez((340, 246), (388, 214), (472, 214), (520, 246)), (255, 244, 210, 240), 2.0)
+_fill_poly(por, _star_pts(430, 240, 22, 9), [(0, (255, 246, 214, 255)), (1, (232, 170, 80, 255))])
+for _sx, _sy, _sr in [(390, 150, 9), (452, 110, 7), (510, 96, 10), (352, 208, 6), (478, 168, 6), (560, 80, 5), (595, 118, 6)]:
+    _sparkle(por, _sx, _sy, _sr, (255, 232, 176, 215))
+_stroke(por, [(586, 254), (598, 292)], (255, 214, 140, 180), 1.6)
+_fill_poly(por, _star_pts(600, 306, 11, 4.5), [(0, (255, 236, 184, 255)), (1, (226, 164, 76, 255))])
+# sleeves & hand
+sleeve = [(492, 424), (546, 432), (598, 448), (628, 468), (644, 486), (626, 500), (588, 506), (566, 556), (548, 590), (526, 552), (506, 492), (486, 456)]
+_fill_poly(por, sleeve, [(0, (94, 54, 178, 255)), (1, (48, 24, 104, 255))])
+_stroke(por, sleeve, (206, 178, 255, 175), 2.0, closed=True)
+_fill_poly(por, [(610, 456), (642, 470), (640, 502), (608, 490)], [(0, (255, 230, 168, 255)), (1, (192, 134, 60, 255))])
+_fill_poly(por, _ellipse_poly(650, 480, 20, 15, -0.2), [(0, (238, 224, 255, 255)), (1, (176, 150, 236, 255))])
+_stroke(por, [(654, 470), (666, 478), (654, 488)], (120, 92, 190, 200), 2.0)
+_ls = [(350, 436), (316, 470), (304, 540), (318, 606), (338, 640), (354, 590), (348, 512), (366, 470)]
+_fill_poly(por, _ls, [(0, (84, 48, 164, 255)), (1, (42, 21, 90, 255))])
+_stroke(por, _ls, (190, 160, 255, 150), 1.8, closed=True)
+# staff crescent + orb
+_cres = Image.new("L", por.size, 0); _cd = ImageDraw.Draw(_cres)
+_cx, _cy, _r = 704 * S, 254 * S, 62 * S
+_cd.ellipse((_cx - _r, _cy - _r, _cx + _r, _cy + _r), fill=255)
+_cd.ellipse((_cx - _r * 0.24, _cy - _r * 0.94, _cx + _r * 1.18, _cy + _r * 0.80), fill=0)
+_cl = Image.new("RGBA", por.size, (255, 226, 164, 255)); _cl.putalpha(_cres)
+por.alpha_composite(_cl)
+_glow_layer = Image.new("RGBA", por.size, (0, 0, 0, 0)); _gd = ImageDraw.Draw(_glow_layer)
+_gd.ellipse(((704 - 58) * S, (266 - 58) * S, (704 + 58) * S, (266 + 58) * S), fill=(110, 246, 255, 210))
+_gd.ellipse(((704 - 30) * S, (266 - 30) * S, (704 + 30) * S, (266 + 30) * S), fill=(255, 255, 255, 255))
+por.alpha_composite(_glow_layer.filter(ImageFilter.GaussianBlur(18 * S)))
+_layer = Image.new("RGBA", por.size, (0, 0, 0, 0)); _ld = ImageDraw.Draw(_layer)
+_ld.ellipse(((704 - 24) * S, (266 - 24) * S, (704 + 24) * S, (266 + 24) * S), fill=(190, 250, 255, 255))
+_ld.ellipse(((704 - 15) * S, (266 - 15) * S, (704 + 15) * S, (266 + 15) * S), fill=(255, 255, 255, 255))
+por.alpha_composite(_layer)
+_sparkle(por, 704, 266, 34, (190, 250, 255, 190))
+_rnd = random.Random(7)
+for _ in range(26):
+    _x = _rnd.randint(120, 780); _y = _rnd.randint(80, 1230)
+    if 300 < _x < 560 and 240 < _y < 1200: continue
+    _sparkle(por, _x, _y, _rnd.choice([3, 4, 5, 6]), _rnd.choice([(255, 232, 176, 200), (170, 240, 255, 200)]))
+por.resize((WW, WH), Image.LANCZOS).save(os.path.join(OUT, "witch_main.png"))
+print("witch_main saved")
+
+# aura layer
+_aur = Image.new("RGBA", (WW * S, WH * S), (0, 0, 0, 0))
+for (_cx, _cy, _rx, _ry, _col, _blur) in [
+    (430, 640, 380, 560, (110, 56, 226, 80), 60),
+    (430, 520, 300, 420, (64, 178, 255, 52), 70),
+    (704, 266, 120, 120, (130, 248, 255, 120), 40),
+]:
+    _layer = Image.new("RGBA", _aur.size, (0, 0, 0, 0))
+    ImageDraw.Draw(_layer).ellipse(((_cx - _rx) * S, (_cy - _ry) * S, (_cx + _rx) * S, (_cy + _ry) * S), fill=_col)
+    _aur.alpha_composite(_layer.filter(ImageFilter.GaussianBlur(_blur * S / 2)))
+_ring = Image.new("RGBA", _aur.size, (0, 0, 0, 0)); _rd = ImageDraw.Draw(_ring)
+_cx, _cy = 430 * S, 470 * S
+for _r, _wd, _col in [(292, 3, (255, 214, 140, 135)), (272, 2, (126, 246, 255, 120)), (218, 1, (196, 170, 255, 100))]:
+    _rd.ellipse((_cx - _r * S, _cy - _r * S, _cx + _r * S, _cy + _r * S), outline=_col, width=int(_wd * S))
+for _k in range(24):
+    _a = math.pi * 2 * _k / 24
+    _r1, _r2 = (272, 292) if _k % 2 == 0 else (278, 292)
+    _rd.line((_cx + math.cos(_a) * _r1 * S, _cy + math.sin(_a) * _r1 * S, _cx + math.cos(_a) * _r2 * S, _cy + math.sin(_a) * _r2 * S), fill=(255, 226, 170, 140), width=int(2 * S))
+_aur.alpha_composite(_ring.filter(ImageFilter.GaussianBlur(5 * S)))
+_aur.alpha_composite(_ring)
+_cresA = Image.new("L", _aur.size, 0); _cdA = ImageDraw.Draw(_cresA)
+_bx, _by, _br = 214 * S, 208 * S, 88 * S
+_cdA.ellipse((_bx - _br, _by - _br, _bx + _br, _by + _br), fill=255)
+_cdA.ellipse((_bx - _br * 0.30, _by - _br * 1.0, _bx + _br * 1.05, _by + _br * 0.72), fill=0)
+_clA = Image.new("RGBA", _aur.size, (255, 226, 164, 200)); _clA.putalpha(_cresA)
+_aur.alpha_composite(_clA.filter(ImageFilter.GaussianBlur(12 * S)))
+_aur.alpha_composite(_clA)
+for _ in range(60):
+    _x = _rnd.randint(60, 840); _y = _rnd.randint(60, 1260); _s = _rnd.choice([2, 3, 4, 5])
+    _layer = Image.new("RGBA", _aur.size, (0, 0, 0, 0))
+    ImageDraw.Draw(_layer).ellipse(((_x - _s) * S, (_y - _s) * S, (_x + _s) * S, (_y + _s) * S), fill=_rnd.choice([(255, 232, 176, 170), (170, 240, 255, 160), (220, 200, 255, 150)]))
+    _aur.alpha_composite(_layer)
+_aur.resize((WW, WH), Image.LANCZOS).save(os.path.join(OUT, "witch_aura.png"))
+print("witch_aura saved")
+
+# orb soft glow sprite 256
+_gw, _gh = 256, 256
+_glow = Image.new("RGBA", (_gw, _gh), (0, 0, 0, 0)); _gp = _glow.load()
+for _y in range(_gh):
+    for _x in range(_gw):
+        _dx = (_x - _gw / 2) / (_gw / 2); _dy = (_y - _gh / 2) / (_gh / 2)
+        _rr = math.hypot(_dx, _dy)
+        _aa = max(0.0, 1.0 - _rr) ** 2.6
+        _cc = max(0.0, 1.0 - _rr * 1.9) ** 2.0
+        _gp[_x, _y] = (int(170 + 85 * _cc), int(238 + 17 * _cc), 255, int(min(1.0, _aa + _cc * 0.5) * 255))
+_glow.save(os.path.join(OUT, "orb_glow.png"))
+print("orb_glow saved")
+
+# spell beam 1024x128
+_bw, _bh = 1024, 128
+_beam = Image.new("RGBA", (_bw, _bh), (0, 0, 0, 0)); _px = _beam.load()
+for _y in range(_bh):
+    _dy = (_y - _bh / 2) / (_bh / 2)
+    _core = math.exp(-(_dy * 6.0) ** 2); _halo = math.exp(-(_dy * 2.1) ** 2)
+    for _x in range(_bw):
+        _t = _x / (_bw - 1)
+        _edge = math.sin(math.pi * _t) ** 0.55
+        _a = min(1.0, (_core * 1.0 + _halo * 0.35) * _edge)
+        _px[_x, _y] = (int(150 + 105 * _core), int(232 + 23 * _core), 255, int(_a * 255))
+_beam = _beam.filter(ImageFilter.GaussianBlur(1.2))
+_beam.save(os.path.join(OUT, "spell_beam.png"))
+print("spell_beam saved")
+
+# shockwave ring 512
+_sw = 512
+_ring = Image.new("RGBA", (_sw, _sw), (0, 0, 0, 0)); _px = _ring.load()
+for _y in range(_sw):
+    for _x in range(_sw):
+        _dx = (_x - _sw / 2) / (_sw / 2); _dy = (_y - _sw / 2) / (_sw / 2)
+        _rr = math.hypot(_dx, _dy)
+        _a1 = math.exp(-((_rr - 0.82) / 0.055) ** 2)
+        _a2 = math.exp(-((_rr - 0.62) / 0.022) ** 2) * 0.45
+        _a3 = max(0.0, 1.0 - _rr / 0.9) * 0.12
+        _a = min(1.0, _a1 + _a2 + _a3)
+        if _a < 0.01: continue
+        _rc = int(255 * (0.72 + 0.28 * _a1)); _gg = int(214 * (0.72 + 0.28 * _a1)); _bb = int(140 + 90 * (1 - _a1))
+        _px[_x, _y] = (_rc, _gg, _bb, int(min(1.0, _a) * 255))
+_ring = _ring.filter(ImageFilter.GaussianBlur(1.0))
+_ring.save(os.path.join(OUT, "shockwave.png"))
+print("shockwave saved")
+
 print("done pages=", len(records))

@@ -40,7 +40,29 @@ namespace AnswerBook.Editor
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.applicationEntry = AndroidApplicationEntry.Activity;
             PlayerSettings.SplashScreen.show = false;
+            TuneResourceTextures();
             AssetDatabase.SaveAssets();
+        }
+
+        private static void TuneResourceTextures()
+        {
+            AssetDatabase.Refresh();
+            int changed = 0;
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Resources/AnswerBook" }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp == null) continue;
+                bool dirty = false;
+                if (imp.mipmapEnabled) { imp.mipmapEnabled = false; dirty = true; }
+                if (path.EndsWith(".png", StringComparison.OrdinalIgnoreCase) && !imp.alphaIsTransparency)
+                {
+                    imp.alphaIsTransparency = true;
+                    dirty = true;
+                }
+                if (dirty) { imp.SaveAndReimport(); changed++; }
+            }
+            if (changed > 0) Debug.Log("AB_BUILD tuned textures=" + changed);
         }
 
         private static void SetupIcon()

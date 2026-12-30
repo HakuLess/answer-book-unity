@@ -37,7 +37,14 @@
    - `Game.unity` 由 `AnswerBookSceneBuilder.BuildScene()` 生成，**不要手改场景**，改布局请改构建脚本后重跑 `BuildGame`。
    - 材质由 `BuildScene()` 重新生成到 `Assets/Generated/Materials/`。编辑器批处理预览必须与场景构建在同一进程执行（`BuildSceneAndPreviews`）；单独新进程里直接 `RenderPreview` 可能出现 URP 材质/纹理未热加载的假象，不代表真机效果。
    - `AnswerBookGame` 运行时会克隆并替换 RightPage / FlipPage / HintPlaque / AuraCircle 的材质参数，动画依赖 Transform 与 Material 动态同步。
-5. **答案页面动态贴图**
+5. **舞台放大与女巫**
+   - `AnswerBookWorld` 统一 `localScale = 1.2`、`localPosition.x = -0.225`，把书 + 女巫整体居中放大；SpatialCamera 的 `Dimensions` 在 `BuildScene()` 中通过 SerializedObject 设为 `(1.6, 1.6, 1.6)`（日志 `AB_SCENE spatial dimensions=1.6`）。
+   - 女巫为“星灵投影”方案：`WitchRoot` 下用 `witch_aura.png`（加色）与 `witch_main.png`（Alpha 混合）两张 900×1300 烘焙贴图，叠加 `WitchOrbGlow` 光晕 Quad 与 3D 发光球 `WitchOrb`；`SpellBeam` 为女巫法杖到答案页的加色光束，`Shockwave` 为揭晓冲击波环。运行时通过克隆材质 `_BaseColor` 的 alpha 控制显隐与脉冲。
+   - 女巫与特效纹理来自 `gen_art.py` 末尾的 “Witch spirit guide + spell FX” 段，改形象请改脚本重跑，不要手改 PNG。
+6. **页面贴图缓存与导入设置**
+   - `AnswerBookGame.LoadPage` 使用 LRU 缓存（`PageCacheSize = 6`），淘汰时 `Resources.UnloadAsset`；进入 Open 状态后调用 `PreloadNext()` 预选并预加载下一张答案页（日志 `AB_PRELOAD next=.. cache=.. memMb=..`），避免翻页中途 `Resources.Load` 卡顿。
+   - `BuildTools.SetupProject()` 会调用 `TuneResourceTextures()`：关闭 `Assets/Resources/AnswerBook` 下所有贴图的 mipmap，并为 PNG 打开 `alphaIsTransparency`（首次构建会触发一次批量重导入）。
+7. **答案页面动态贴图**
    - 100 张页面 JPG 放在 `Assets/Resources/AnswerBook/pages/`，按需 `Resources.Load<Texture2D>`，避免一次性常驻 100 张贴图内存。
    - 答案总数为 `AnswerBookGame.AnswerCount = 100`，必须与 `tools/gen_art.py` 的 `ANSWERS` 条目数及 `pages/` 页数一致；增大题库时三处同步。
    - 运行时通过 `material.SetTexture("_BaseMap", tex)` 切换页面。
@@ -134,6 +141,7 @@ python3 /Users/bytedance/.trae-cn/skills/pico-visual-automation/scripts/gui_visu
 - [x] 真机运行：72 FPS、状态机与存档闭环（autodemo 全流程）
 - [x] 视觉素材烘焙、场景编辑器预览
 - [x] 第一轮优化：答案库 79→100、避开最近 20 条历史的抽题去重、封面提亮、提示牌文案统一、水晶轨道外扩避免遮挡答案、预览含粒子与展开态提示、移除调试隔离渲染代码
+- [x] 第二轮优化：星灵女巫形象与法杖光束 / 冲击波揭晓特效、舞台 1.2× 放大与 Spatial 窗口 1.6m、贴图 LRU 缓存 + 预加载、关闭贴图 mipmap、性能日志增加内存指标
 - [ ] 头显佩戴 / 空旷环境 FOV 视觉验收与上架截图（当前桌面障碍物遮挡）
 - [ ] 真人手势（轻点/捏合）与音频听感验收
 - [ ] 动态贴图在 Spatial Engine 端的实际显示确认（runtime 日志已确认 `coverTex=True`、材质已切换）

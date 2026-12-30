@@ -124,3 +124,50 @@ AB_REVEAL id=34 count=11 ...
 | 存档累计 | 通过，`count` 6 → 11，`history` 递增并截断 20 条 |
 | 崩溃 / 异常 | 无（无 NullReference / FATAL / PxrPlatform 错误） |
 | FOV 视觉验收 | 仍待补采：头显在桌面，系统提示“距离障碍物过近”并隐藏虚拟内容；本轮视觉效果以同进程编辑器预览（`docs/images`）为准 |
+
+## 2026-12-31 · 第二轮优化（星灵女巫 + 舞台放大 + 性能）
+
+### 变更
+
+- 新增**星灵女巫**形象：`gen_art.py` 程序化生成 `witch_main.png` / `witch_aura.png`（900×1300），以及 `orb_glow.png`、`spell_beam.png`、`shockwave.png`；场景新增 `WitchRoot`（光环、女巫、法杖光球 Quad + 3D 发光球）、`SpellBeam`、`Shockwave`
+- 女巫动画：呼吸漂浮 + 轻微摇摆；翻开/揭晓触发 `_cast`，法杖光球胀大高亮、咒语光束指向答案页、冲击波光环扩散、法杖处爆发粒子
+- 舞台整体放大 1.2× 并居中（`AnswerBookWorld` scale 1.2 / x -0.225）；SpatialCamera `Dimensions` 由 1 提升到 1.6m
+- 性能：答案页 LRU 缓存（最多 6 张）+ Open 态预加载下一张 + 淘汰时 `Resources.UnloadAsset`；关闭资源贴图 mipmap，PNG 开启 `alphaIsTransparency`；`AB_PERF` 增加 `memMb`
+- 预览：相机后移适配新舞台，展开态预览展示法杖光束
+
+### 构建与真机验证
+
+构建：`AB_BUILD result=Succeeded errors=0`，APK 约 73.6 MB，`Export finished. Re-exported 25 assets.`，`AB_SCENE spatial dimensions=1.6`。
+
+真机日志（autodemo）：
+
+```
+AB_SCENE refs book=True cover=True open=True right=True hint=True key=True orbs=8 witch=True beam=True shock=True
+AB_PRELOAD next=2 cache=1 memMb=83
+AB_STATE opening id=58 coverTex=True
+AB_REVEAL id=58 count=12 history=58,34,9,96,53,3,43,13,8,45,22,45
+AB_STATE open id=58 count=12
+AB_PRELOAD next=2 cache=2 memMb=85
+AB_STATE flipping from=58 to=2
+AB_REVEAL id=2 count=13 ...
+AB_PRELOAD next=46 cache=3 memMb=85
+...
+AB_PRELOAD next=95 cache=6 memMb=86
+AB_PERF fps=72.0 frames=1263 state=Open t=17.6 memMb=85
+```
+
+| 项目 | 结果 |
+|---|---|
+| 构建 / 安装 | 通过，`AB_BUILD result=Succeeded errors=0`，APK 约 73.6 MB |
+| 场景引用 | 通过，`witch=True beam=True shock=True`，无缺引用 |
+| 贴图缓存 / 预加载 | 通过，`cache` 1→6 递增，`memMb` 稳定 83→86（无持续上涨） |
+| 抽题去重 | 通过，`58/2/46/47/14` 与历史无重复 |
+| 帧率 | 稳定 **72 FPS**（加入女巫与特效后无下降） |
+| 崩溃 / 异常 | 应用侧无 NullReference / FATAL / AB_ERR |
+| FOV 视觉验收 | 仍待补采：头显在桌面触发“距离障碍物过近”遮挡；新视觉以编辑器预览图（`docs/images`）为准 |
+
+### 已知风险 / 待佩戴确认
+
+- SpatialCamera `Dimensions` 由 1 调到 1.6 后的真实窗口物理尺寸与构图需佩戴 FOV 复核
+- 女巫为双层全息投影 Quad 方案，侧面视角下厚度有限，需核查转动视角时的观感
+- 法杖光束 / 冲击波为加色材质，需确认真机色彩与亮度是否过曝

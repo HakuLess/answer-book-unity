@@ -34,11 +34,26 @@ namespace AnswerBook.Editor
                 var cam = (GameObject)PrefabUtility.InstantiatePrefab(camPrefab);
                 cam.name = "SpatialCamera";
                 cam.transform.position = Vector3.zero;
+                foreach (var mb in cam.GetComponents<MonoBehaviour>())
+                {
+                    if (mb == null || mb.GetType().Name != "SpatialCamera") continue;
+                    var so = new SerializedObject(mb);
+                    var dims = so.FindProperty("Dimensions");
+                    if (dims != null)
+                    {
+                        dims.vector3Value = new Vector3(1.6f, 1.6f, 1.6f);
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                        Debug.Log("AB_SCENE spatial dimensions=1.6");
+                    }
+                    else Debug.LogWarning("AB_SCENE spatial Dimensions property missing");
+                }
             }
             else Debug.LogError("AB_SCENE spatial camera prefab missing");
 
             var world = new GameObject("AnswerBookWorld");
             world.transform.position = Vector3.zero;
+            world.transform.localScale = Vector3.one * 1.2f;
+            world.transform.localPosition = new Vector3(-0.225f, 0f, 0f);
             var game = world.AddComponent<AnswerBook.AnswerBookGame>();
 
             // Book root
@@ -125,6 +140,24 @@ namespace AnswerBook.Editor
                 orbs.Add(orb.transform);
             }
 
+            // Witch spirit guide + spell FX
+            var witchAuraMat = Mat("WitchAura", "Universal Render Pipeline/Unlit", "Assets/Resources/AnswerBook/witch_aura.png", Color.white, 0f, 0f, Color.black, true, true);
+            var witchBodyMat = Mat("WitchBody", "Universal Render Pipeline/Unlit", "Assets/Resources/AnswerBook/witch_main.png", Color.white, 0f, 0f, Color.black, true, false);
+            var orbGlowMat = Mat("WitchOrbGlow", "Universal Render Pipeline/Unlit", "Assets/Resources/AnswerBook/orb_glow.png", new Color(1f, 0.96f, 0.82f, 1f), 0f, 0f, Color.black, true, true);
+            var beamMat = Mat("SpellBeam", "Universal Render Pipeline/Unlit", "Assets/Resources/AnswerBook/spell_beam.png", new Color(0.85f, 0.97f, 1f, 1f), 0f, 0f, Color.black, true, true);
+            var shockMat = Mat("Shockwave", "Universal Render Pipeline/Unlit", "Assets/Resources/AnswerBook/shockwave.png", new Color(1f, 0.86f, 0.55f, 1f), 0f, 0f, Color.black, true, true);
+            var orbMat = SolidMat("WitchOrb", new Color(0.72f, 0.98f, 1f), 0f, 0.85f, new Color(0.35f, 0.85f, 1f));
+
+            var witchRoot = new GameObject("WitchRoot");
+            witchRoot.transform.SetParent(world.transform, false);
+            witchRoot.transform.localPosition = new Vector3(0.47f, 0.01f, 0.11f);
+            var witchAura = Quad(witchRoot.transform, "WitchAura", new Vector3(0f, 0f, 0.035f), Quaternion.identity, new Vector2(0.72f, 1.04f), witchAuraMat);
+            var witchBody = Quad(witchRoot.transform, "WitchBody", Vector3.zero, Quaternion.identity, new Vector2(0.56f, 0.8089f), witchBodyMat);
+            var witchOrbGlow = Quad(witchRoot.transform, "WitchOrbGlow", new Vector3(0.158f, 0.239f, -0.025f), Quaternion.identity, new Vector2(0.18f, 0.18f), orbGlowMat);
+            var witchOrb = Sphere(witchRoot.transform, "WitchOrb", new Vector3(0.158f, 0.239f, -0.015f), Vector3.one * 0.036f, orbMat);
+            var beam = Quad(world.transform, "SpellBeam", new Vector3(0.475f, 0.18f, -0.035f), Quaternion.Euler(0f, 0f, -157f), new Vector2(0.34f, 0.065f), beamMat);
+            var shockwave = Quad(world.transform, "Shockwave", new Vector3(0f, BookY, -0.045f), Quaternion.identity, new Vector2(0.70f, 0.70f), shockMat);
+
             // Lights
             var keyLight = MakeDirectional(world.transform, "KeyLight", new Vector3(38f, -28f, 0f), new Color(1f, 0.90f, 0.78f), 0.85f);
             var rimLight = MakeLight(world.transform, "RimLight", new Vector3(0.38f, 0.14f, 0.28f), new Color(0.45f, 0.82f, 1f), 0.10f, 2.2f);
@@ -163,6 +196,13 @@ namespace AnswerBook.Editor
             game.fillLight = fillLight;
             game.ambientParticles = ambient;
             game.burstParticles = burst;
+            game.witchRoot = witchRoot.transform;
+            game.witchAura = witchAura.transform;
+            game.witchBody = witchBody.transform;
+            game.witchOrbGlow = witchOrbGlow.transform;
+            game.witchOrb = witchOrb.transform;
+            game.spellBeam = beam.transform;
+            game.shockwave = shockwave.transform;
 
             // Initial visual state
             openGroup.transform.localScale = Vector3.one * 0.0001f;
@@ -448,16 +488,34 @@ namespace AnswerBook.Editor
             if (aura != null) { aura.localRotation = Quaternion.Euler(90f, 0f, 0f); aura.localScale = new Vector3(0.78f, 0.78f, 1f); }
             var back = root != null ? root.transform.Find("BackRing") : null;
             if (back != null) { back.localRotation = Quaternion.Euler(0f, 0f, 12f); back.localScale = new Vector3(0.84f, 0.84f, 1f); }
+            var beamGo = root != null ? root.transform.Find("SpellBeam") : null;
+            if (beamGo != null)
+            {
+                var br = beamGo.GetComponent<Renderer>();
+                if (br != null) br.material.SetColor("_BaseColor", new Color(0.85f, 0.97f, 1f, mode == 1 ? 0.45f : 0f));
+            }
+            var shockGo = root != null ? root.transform.Find("Shockwave") : null;
+            if (shockGo != null)
+            {
+                var sr = shockGo.GetComponent<Renderer>();
+                if (sr != null) sr.material.SetColor("_BaseColor", new Color(1f, 0.86f, 0.55f, 0f));
+            }
+            var glowGo = root != null ? root.transform.Find("WitchRoot/WitchOrbGlow") : null;
+            if (glowGo != null)
+            {
+                var gr = glowGo.GetComponent<Renderer>();
+                if (gr != null) gr.material.SetColor("_BaseColor", new Color(1f, 0.96f, 0.82f, mode == 1 ? 1f : 0.72f));
+            }
 
             var camGo = new GameObject("PreviewCamera");
             var cam = camGo.AddComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.025f, 0.015f, 0.06f, 1f);
-            cam.fieldOfView = 36f;
+            cam.fieldOfView = 38f;
             cam.nearClipPlane = 0.05f;
             cam.farClipPlane = 20f;
-            cam.transform.position = new Vector3(0f, 0.0f, -1.55f);
-            cam.transform.LookAt(new Vector3(0f, -0.03f, 0f));
+            cam.transform.position = new Vector3(0.02f, -0.01f, -2.15f);
+            cam.transform.LookAt(new Vector3(0.02f, -0.005f, 0f));
             var rt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
             rt.antiAliasing = 2;
             cam.targetTexture = rt;

@@ -16,36 +16,48 @@ MonoBehaviour:
   PrefabLookUps: []
   TextureLookUps: []
   MaterialLookUps:
+  - resource: {fileID: 2100000, guid: 5004b522b2b8b40d0bac34841db6a076, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/SpellBeam.mat.glb
   - resource: {fileID: 2100000, guid: 0c2d66d47ae3e47f597eaaabc69dd152, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/RoseGlow.mat.glb
   - resource: {fileID: 2100000, guid: ba5fedf6acbfb42d0907c102f58a99ce, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/PageEdge.mat.glb
-  - resource: {fileID: 2100000, guid: 1a652d3b53e0540c3a8b86001bac54c1, type: 2}
-    path: SpatialAdapterExport/Assets/Generated/Materials/LeatherDark.mat.glb
   - resource: {fileID: 2100000, guid: 31b03369ff8304b1e99e407017b117a5, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/Leather.mat.glb
+  - resource: {fileID: 2100000, guid: 6d6a770218312450e8f6b00697d58b35, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/WitchOrb.mat.glb
   - resource: {fileID: 2100000, guid: 80618c63d59ff430fab87b3a3bf7eb51, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/GoldMetal.mat.glb
   - resource: {fileID: 2100000, guid: 3d4d2c2ec13fd4c729383e529d70aaa3, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/PurpleGlow.mat.glb
+  - resource: {fileID: 2100000, guid: 1a652d3b53e0540c3a8b86001bac54c1, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/LeatherDark.mat.glb
   - resource: {fileID: 2100000, guid: 8576e6ee4bd364d42996b57197884c96, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/Cover.mat.glb
   - resource: {fileID: 2100000, guid: 87ce13b37a7ec412fa02fa4873bc6fa8, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/BackCircle.mat.glb
+  - resource: {fileID: 2100000, guid: bfc1b4f2a1d88424aa7b57772e1a8429, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/Shockwave.mat.glb
   - resource: {fileID: 2100000, guid: 303c2866bd7a445aa888d3726fdbf020, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/HintPlaque.mat.glb
   - resource: {fileID: 2100000, guid: 9df500728a9b64f439c826441bd594b8, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/PageLeft.mat.glb
   - resource: {fileID: 2100000, guid: 38636e4d7d64549cbb1f0009dba1d04d, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/FlipPage.mat.glb
+  - resource: {fileID: 2100000, guid: edd70c5f9539d4b0cbe58ab6c862efa1, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/WitchOrbGlow.mat.glb
   - resource: {fileID: 2100000, guid: 6b545d05bfa5d41a3814eedc547b56ce, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/AuraCircle.mat.glb
-  - resource: {fileID: 2100000, guid: 4ec3bfca2be294d7098845dfc1663905, type: 2}
-    path: SpatialAdapterExport/Assets/Generated/Materials/PageAnswer.mat.glb
+  - resource: {fileID: 2100000, guid: 1e1da4a68a8944ec1a21d2bab367ceab, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/WitchAura.mat.glb
   - resource: {fileID: 2100000, guid: 57ad1988e3a05433c90d0cbf0abcc408, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/Spark.mat.glb
+  - resource: {fileID: 2100000, guid: 4ec3bfca2be294d7098845dfc1663905, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/PageAnswer.mat.glb
   - resource: {fileID: 2100000, guid: 294dd15987c6f467e8696858e15a8bc2, type: 2}
     path: SpatialAdapterExport/Assets/Generated/Materials/CyanGlow.mat.glb
+  - resource: {fileID: 2100000, guid: da83414fa93f84f429cd2703050ffe6e, type: 2}
+    path: SpatialAdapterExport/Assets/Generated/Materials/WitchBody.mat.glb
   ShaderGraphLookUps: []
   ShaderGraphResourcePaths: []
   DefaultSpatialCameraConfiguration: {fileID: 11400000, guid: 3f0f12161122646a8bbc81d469b0eaeb, type: 2}

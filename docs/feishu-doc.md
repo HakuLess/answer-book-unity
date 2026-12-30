@@ -132,3 +132,24 @@ Unity 批处理构建命令：
 - 100 条答案全部为本项目**原创撰写**，最早在安卓原型 `AnswerData.kt` 中编写，Unity 版迁移到 `tools/gen_art.py` 与 `Assets/Resources/AnswerBook/answers.json`
 - 构建前**离线烘焙**为页面 JPG 并随 APK 打包，**运行时不发起网络请求**，不依赖账号、服务端或公共数据
 - 网上开源项目（如 `tbdavid2019/answerbook-api` 的“原版 350 条解答”、`kztera/the_book_of_answers_flutter` 基于 Carol Bolt 原书）多为原版图书文案复刻且无明确商用授权，存在版权风险，未采用
+
+## 十、2026-12-31 第二轮优化（星灵女巫 + 舞台放大 + 性能）
+
+### 新增体验
+
+- **星灵女巫**：右侧悬浮的女巫形象（尖帽、星图斗篷、发光双眼、月牙法杖），独立光环与漂浮呼吸动画
+- **施法反馈**：翻开/揭晓瞬间法杖光球爆闪，射出一道咒语光束指向答案页，并伴随冲击波光环与法杖粒子爆发
+- **更大舞台**：整体场景放大 1.2×，Spatial 窗口 `Dimensions` 提升到 1.6m，沉浸感与主体存在感更强
+- **性能优化**：答案页贴图 LRU 缓存 + 自动预加载下一张 + 淘汰释放；关闭贴图 mipmap；性能日志增加内存指标
+
+### 真机回归（APK 约 73.6 MB，提交见仓库 feature/unity-v1 最新）
+
+- `AB_SCENE ... witch=True beam=True shock=True`，场景引用全部通过
+- `AB_PRELOAD cache` 1→6，`memMb` 稳定 83→86；5 次揭晓 id=58/2/46/47/14 无重复
+- 帧率稳定 **72 FPS**，应用侧无异常/崩溃
+- FOV 视野截屏仍受桌面“距离障碍物过近”遮挡，女巫/放大后构图与窗口尺寸待佩戴验收
+
+### 新增素材
+
+- `witch_main.png` / `witch_aura.png`（900×1300 程序化绘制）、`orb_glow.png`、`spell_beam.png`、`shockwave.png`
+- 优化后的合书态/展开态预览图见文末

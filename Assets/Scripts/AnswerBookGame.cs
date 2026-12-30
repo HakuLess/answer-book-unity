@@ -30,6 +30,13 @@ namespace AnswerBook
         public Light fillLight;
         public ParticleSystem ambientParticles;
         public ParticleSystem burstParticles;
+        public Transform witchRoot;
+        public Transform witchAura;
+        public Transform witchBody;
+        public Transform witchOrbGlow;
+        public Transform witchOrb;
+        public Transform spellBeam;
+        public Transform shockwave;
 
         private const int AnswerCount = 100;
         private const float CoverClosedX = -0.1875f;
@@ -51,6 +58,20 @@ namespace AnswerBook
         private AudioClip _clipFlip;
         private AudioClip _clipReveal;
         private AudioClip _clipUi;
+
+        private Material _orbGlowMat;
+        private Material _beamMat;
+        private Material _shockMat;
+        private Vector3 _witchRootBasePos;
+        private Vector3 _witchAuraBaseScale = new Vector3(0.72f, 1.04f, 1f);
+        private Vector3 _orbGlowBaseScale = new Vector3(0.18f, 0.18f, 1f);
+        private Vector3 _beamBaseScale = new Vector3(0.34f, 0.065f, 1f);
+        private Vector3 _shockBaseScale = new Vector3(0.7f, 0.7f, 1f);
+        private float _cast;
+        private Texture2D _flipTex;
+        private const int PageCacheSize = 6;
+        private readonly Dictionary<int, Texture2D> _pageCache = new Dictionary<int, Texture2D>();
+        private readonly Queue<int> _pageOrder = new Queue<int>();
 
         private BookState _state = BookState.Closed;
         private float _stateTime;
@@ -94,6 +115,7 @@ namespace AnswerBook
             InitAudio();
             InitInput();
             LoadSave();
+            PreloadNext();
             DetectAutoDemo();
             Debug.Log("AB_BOOT unity=" + Application.unityVersion + " gfx=" + SystemInfo.graphicsDeviceType + " autoDemo=" + _autoDemo);
         }
@@ -120,6 +142,13 @@ namespace AnswerBook
             if (fillLight == null) fillLight = FindLight("FillLight");
             if (ambientParticles == null) ambientParticles = FindParticle("AmbientParticles");
             if (burstParticles == null) burstParticles = FindParticle("BurstParticles");
+            if (witchRoot == null) witchRoot = transform.Find("WitchRoot");
+            if (witchAura == null && witchRoot != null) witchAura = witchRoot.Find("WitchAura");
+            if (witchBody == null && witchRoot != null) witchBody = witchRoot.Find("WitchBody");
+            if (witchOrbGlow == null && witchRoot != null) witchOrbGlow = witchRoot.Find("WitchOrbGlow");
+            if (witchOrb == null && witchRoot != null) witchOrb = witchRoot.Find("WitchOrb");
+            if (spellBeam == null) spellBeam = transform.Find("SpellBeam");
+            if (shockwave == null) shockwave = transform.Find("Shockwave");
         }
 
         private Light FindLight(string n)
@@ -157,6 +186,28 @@ namespace AnswerBook
             if (rightPage != null) _rightBaseScale = rightPage.localScale;
             if (auraRing != null) _auraBaseScale = auraRing.localScale;
             if (backRing != null) _backBaseScale = backRing.localScale;
+            if (witchOrbGlow != null)
+            {
+                var r = witchOrbGlow.GetComponent<Renderer>();
+                if (r != null) _orbGlowMat = r.material;
+                _orbGlowBaseScale = witchOrbGlow.localScale;
+            }
+            if (spellBeam != null)
+            {
+                var r = spellBeam.GetComponent<Renderer>();
+                if (r != null) _beamMat = r.material;
+                _beamBaseScale = spellBeam.localScale;
+            }
+            if (shockwave != null)
+            {
+                var r = shockwave.GetComponent<Renderer>();
+                if (r != null) _shockMat = r.material;
+                _shockBaseScale = shockwave.localScale;
+            }
+            if (witchRoot != null) _witchRootBasePos = witchRoot.localPosition;
+            if (witchAura != null) _witchAuraBaseScale = witchAura.localScale;
+            if (_beamMat != null) _beamMat.SetColor("_BaseColor", new Color(0.85f, 0.97f, 1f, 0f));
+            if (_shockMat != null) _shockMat.SetColor("_BaseColor", new Color(1f, 0.86f, 0.55f, 0f));
             if (ambientParticles != null) { try { ambientParticles.Play(true); } catch { } }
             if (burstParticles != null) { try { burstParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear); } catch { } }
             if (orbRoot != null)
@@ -165,7 +216,7 @@ namespace AnswerBook
                 for (int i = 0; i < orbRoot.childCount; i++) list.Add(orbRoot.GetChild(i));
                 orbs = list.ToArray();
             }
-            Debug.Log("AB_SCENE refs book=" + (bookRoot != null) + " cover=" + (coverPivot != null) + " open=" + (openGroup != null) + " right=" + (rightPage != null) + " hint=" + (hintQuad != null) + " key=" + (keyLight != null) + " orbs=" + (orbs != null ? orbs.Length : 0));
+            Debug.Log("AB_SCENE refs book=" + (bookRoot != null) + " cover=" + (coverPivot != null) + " open=" + (openGroup != null) + " right=" + (rightPage != null) + " hint=" + (hintQuad != null) + " key=" + (keyLight != null) + " orbs=" + (orbs != null ? orbs.Length : 0) + " witch=" + (witchRoot != null && witchBody != null) + " beam=" + (spellBeam != null) + " shock=" + (shockwave != null));
         }
 
         private void ApplyVisibility()
@@ -325,9 +376,40 @@ namespace AnswerBook
         private Texture2D LoadPage(int id)
         {
             id = Mathf.Clamp(id, 0, AnswerCount - 1);
-            var tex = Resources.Load<Texture2D>("AnswerBook/pages/page_" + id.ToString("D2"));
-            if (tex == null) Debug.Log("AB_ERR page_tex_missing id=" + id);
+            Texture2D tex;
+            if (_pageCache.TryGetValue(id, out tex) && tex != null) return tex;
+            tex = Resources.Load<Texture2D>("AnswerBook/pages/page_" + id.ToString("D2"));
+            if (tex == null) { Debug.Log("AB_ERR page_tex_missing id=" + id); return null; }
+            _pageCache[id] = tex;
+            _pageOrder.Enqueue(id);
+            while (_pageOrder.Count > PageCacheSize)
+            {
+                int old = _pageOrder.Dequeue();
+                Texture2D oldTex;
+                if (old != id && _pageCache.TryGetValue(old, out oldTex))
+                {
+                    _pageCache.Remove(old);
+                    if (oldTex != null && oldTex != _currentPageTex && oldTex != _flipTex) Resources.UnloadAsset(oldTex);
+                }
+            }
             return tex;
+        }
+
+        private void EnsureNext()
+        {
+            if (_nextId < 0 || _nextId == _currentId) _nextId = PickNextId();
+        }
+
+        private void PreloadNext()
+        {
+            EnsureNext();
+            LoadPage(_nextId);
+            Debug.Log("AB_PRELOAD next=" + _nextId + " cache=" + _pageCache.Count + " memMb=" + MemMb());
+        }
+
+        private static int MemMb()
+        {
+            return (int)(UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() / (1024 * 1024));
         }
 
         private void SetPageTexture(Texture2D tex)
@@ -347,6 +429,7 @@ namespace AnswerBook
             _coverT = 0f;
             _currentId = PickNextId();
             SetPageTexture(LoadPage(_currentId));
+            _cast = 0.55f;
             PlaySfx(_clipOpen, 0.9f);
             Burst(60);
             Debug.Log("AB_STATE opening id=" + _currentId + " coverTex=" + (_currentPageTex != null));
@@ -359,7 +442,8 @@ namespace AnswerBook
             _revealed = false;
             _flipSwapped = false;
             _flipT = 0f;
-            _nextId = PickNextId();
+            EnsureNext();
+            _flipTex = _currentPageTex;
             if (_flipMat != null && _currentPageTex != null) _flipMat.SetTexture("_BaseMap", _currentPageTex);
             if (flipPivot != null)
             {
@@ -375,11 +459,13 @@ namespace AnswerBook
             if (_revealed) return;
             _revealed = true;
             _pulse = 1f;
+            _cast = 1f;
             _count++;
             SaveProgress(_currentId);
             SetHint(true);
             PlaySfx(_clipReveal, 1f);
-            Burst(110);
+            Burst(95);
+            if (witchOrbGlow != null) BurstAt(witchOrbGlow.position, 36);
             Debug.Log("AB_REVEAL id=" + _currentId + " count=" + _count + " history=" + _history);
         }
 
@@ -408,11 +494,16 @@ namespace AnswerBook
 
         private void Burst(int n)
         {
+            BurstAt((bookRoot != null ? bookRoot.position : transform.position) + new Vector3(0f, 0.05f, -0.05f), n);
+        }
+
+        private void BurstAt(Vector3 pos, int n)
+        {
             if (burstParticles == null) return;
             try
             {
                 var ep = new ParticleSystem.EmitParams();
-                ep.position = (bookRoot != null ? bookRoot.position : transform.position) + new Vector3(0f, 0.05f, -0.05f);
+                ep.position = pos;
                 ep.velocity = Vector3.zero;
                 ep.startLifetime = 1.4f;
                 burstParticles.Emit(ep, n);
@@ -499,6 +590,7 @@ namespace AnswerBook
                     _coverT = 1f; _rightScale = 1f; _openScale = 1f; _closedScale = 0f;
                     ApplyTransform();
                     Debug.Log("AB_STATE open id=" + _currentId + " count=" + _count);
+                    PreloadNext();
                 }
                 return;
             }
@@ -510,8 +602,11 @@ namespace AnswerBook
                 if (p >= 0.46f && !_flipSwapped)
                 {
                     _flipSwapped = true;
+                    Texture2D prevTex = _currentPageTex;
                     _currentId = _nextId;
+                    _nextId = -1;
                     SetPageTexture(LoadPage(_currentId));
+                    _flipTex = prevTex;
                     _rightScale = 0.82f;
                     Reveal();
                 }
@@ -524,9 +619,10 @@ namespace AnswerBook
                 {
                     _state = BookState.Open;
                     _stateTime = 0f;
-                    _flipT = 0f; _rightScale = 1f;
+                    _flipT = 0f; _rightScale = 1f; _flipTex = null;
                     ApplyTransform();
                     Debug.Log("AB_STATE open id=" + _currentId + " count=" + _count);
+                    PreloadNext();
                 }
                 return;
             }
@@ -570,6 +666,7 @@ namespace AnswerBook
         private void UpdateAmbient(float dt)
         {
             _pulse = Mathf.MoveTowards(_pulse, 0f, dt * 1.6f);
+            _cast = Mathf.MoveTowards(_cast, 0f, dt * 1.7f);
             float breath = 0.5f + 0.5f * Mathf.Sin(_clock * 1.6f);
             if (keyLight != null) keyLight.intensity = _keyBase + 0.22f * _pulse + 0.05f * breath;
             if (rimLight != null) rimLight.intensity = _rimBase + 0.03f * Mathf.Sin(_clock * 1.1f + 1.2f) + 0.10f * _pulse;
@@ -604,6 +701,42 @@ namespace AnswerBook
                 p.y = -0.415f + Mathf.Sin(_clock * 1.3f + 0.5f) * 0.008f;
                 hintQuad.localPosition = p;
             }
+            float castAmt = _cast;
+            if (witchRoot != null)
+            {
+                var wp = _witchRootBasePos;
+                wp.y += Mathf.Sin(_clock * 0.95f) * 0.014f + 0.012f * castAmt;
+                witchRoot.localPosition = wp;
+                witchRoot.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(_clock * 0.6f) * 1.4f + 2.6f * castAmt);
+            }
+            if (witchAura != null)
+            {
+                float ws = 1f + 0.035f * Mathf.Sin(_clock * 1.3f) + 0.10f * castAmt;
+                witchAura.localScale = _witchAuraBaseScale * ws;
+            }
+            if (_orbGlowMat != null)
+            {
+                float og = 0.85f + 0.22f * Mathf.Sin(_clock * 3.4f) + 1.15f * castAmt;
+                if (witchOrbGlow != null) witchOrbGlow.localScale = _orbGlowBaseScale * og;
+                float oa = Mathf.Clamp01(0.72f + 0.2f * Mathf.Sin(_clock * 3.4f) + 0.55f * castAmt);
+                _orbGlowMat.SetColor("_BaseColor", new Color(1f, 0.96f, 0.82f, oa));
+            }
+            if (_beamMat != null)
+            {
+                float ba = Mathf.Clamp01(castAmt * 1.35f - 0.08f);
+                _beamMat.SetColor("_BaseColor", new Color(0.85f, 0.97f, 1f, ba));
+                if (spellBeam != null)
+                {
+                    float bw = 0.55f + 0.45f * Mathf.Clamp01(castAmt + 0.15f);
+                    spellBeam.localScale = new Vector3(_beamBaseScale.x * bw, _beamBaseScale.y, 1f);
+                }
+            }
+            if (_shockMat != null)
+            {
+                float sp = 1f - _pulse;
+                if (shockwave != null) shockwave.localScale = _shockBaseScale * Mathf.Lerp(0.35f, 2.1f, sp);
+                _shockMat.SetColor("_BaseColor", new Color(1f, 0.86f, 0.55f, Mathf.Pow(Mathf.Clamp01(_pulse), 1.2f)));
+            }
         }
 
         private void UpdateDemo()
@@ -624,7 +757,7 @@ namespace AnswerBook
             if (_perfTimer >= 2f)
             {
                 float fps = _perfFrames / _perfTimer;
-                Debug.Log("AB_PERF fps=" + fps.ToString("F1") + " frames=" + Time.frameCount + " state=" + _state + " t=" + _clock.ToString("F1"));
+                Debug.Log("AB_PERF fps=" + fps.ToString("F1") + " frames=" + Time.frameCount + " state=" + _state + " t=" + _clock.ToString("F1") + " memMb=" + MemMb());
                 _perfFrames = 0; _perfTimer = 0f;
             }
         }
@@ -651,6 +784,9 @@ namespace AnswerBook
                 if (_flipMat != null) Destroy(_flipMat);
                 if (_hintMat != null) Destroy(_hintMat);
                 if (_auraMat != null) Destroy(_auraMat);
+                if (_orbGlowMat != null) Destroy(_orbGlowMat);
+                if (_beamMat != null) Destroy(_beamMat);
+                if (_shockMat != null) Destroy(_shockMat);
             }
             catch { }
         }
