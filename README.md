@@ -4,6 +4,7 @@
 
 - 仓库：https://github.com/HakuLess/answer-book-unity
 - 分支：`feature/unity-v1`
+- 飞书项目文档：https://bytedance.larkoffice.com/docx/SGdkdYB71og7QnxHbnScxHZOnoc
 
 本项目使用 **Unity 6000.3.31f1 + PICO Spatial 模式 + URP** 实现，面向 PICO VibeLab 上架。
 

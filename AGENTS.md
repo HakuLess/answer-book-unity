@@ -1,5 +1,9 @@
 # AGENTS.md · 答案之书（Unity / PICO Spatial）
 
+- 仓库：https://github.com/HakuLess/answer-book-unity
+- 分支：`feature/unity-v1`
+- 飞书项目文档：https://bytedance.larkoffice.com/docx/SGdkdYB71og7QnxHbnScxHZOnoc
+
 ## 项目目标
 
 在 PICO VibeLab 上架一款以“炫丽动效 + 轻交互”为核心的《答案之书》Unity 空间作品。

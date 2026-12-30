@@ -96,6 +96,8 @@ Unity 批处理构建命令：
 
 ## 八、仓库与说明文件
 
+- 飞书文档：https://bytedance.larkoffice.com/docx/SGdkdYB71og7QnxHbnScxHZOnoc
+
 - 仓库地址：https://github.com/HakuLess/answer-book-unity
 - 分支：`feature/unity-v1`
 - 代码提交：`f1ab5f7`（首版：Unity 3D 魔法书 + 79 条答案页 + 轻交互）
